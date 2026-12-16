@@ -1,6 +1,6 @@
-# MediTrack — Medicine Reminder & Tracking System
+# MediTrack â€” Medicine Reminder & Tracking System
 
-**MERN Stack Capstone | She Builds — Team Everest**
+**MERN Stack Capstone | She Builds â€” Team Everest**
 
 MediTrack is a full-stack web application that helps users organize their medicine schedules, monitor reminder status, and maintain an individual medication-tracking dashboard. It combines a responsive React interface, RESTful Express APIs, MongoDB persistence, JWT-based authentication, and a time-based reminder classification algorithm.
 
@@ -16,8 +16,8 @@ MediTrack is a full-stack web application that helps users organize their medici
 | Source code | [GitHub repository](https://github.com/abhinayakuchi-source/MediTrack-MERN-Capstone) |
 | Backend health endpoint | [GET /api/health](https://meditrack-mern-capstone.onrender.com/api/health) |
 | REST API base URL | `https://meditrack-mern-capstone.onrender.com/api` |
-| Hosting | Render Web Service — frontend and backend in one deployment |
-| Database | MongoDB Atlas — cloud database |
+| Hosting | Render Web Service â€” frontend and backend in one deployment |
+| Database | MongoDB Atlas â€” cloud database |
 | Swagger UI (after add-on deployment) | [API documentation](https://meditrack-mern-capstone.onrender.com/api-docs/) |
 | OpenAPI JSON (after add-on deployment) | [OpenAPI specification](https://meditrack-mern-capstone.onrender.com/api/openapi.json) |
 
@@ -206,7 +206,7 @@ API prefix: `/api`. JSON requests use `Content-Type: application/json`. All medi
 
 ### Example requests (fictional data only)
 
-Registration — POST `/api/auth/register`:
+Registration â€” POST `/api/auth/register`:
 
 ```json
 {
@@ -216,9 +216,9 @@ Registration — POST `/api/auth/register`:
 }
 ```
 
-Login — POST `/api/auth/login` takes email and password. Successful registration and login return a JSON object with `token` and `user` (id, name, email). The token is an actual signed value returned at runtime; never publish it.
+Login â€” POST `/api/auth/login` takes email and password. Successful registration and login return a JSON object with `token` and `user` (id, name, email). The token is an actual signed value returned at runtime; never publish it.
 
-Create medicine — POST `/api/medicines` with Bearer authentication:
+Create medicine â€” POST `/api/medicines` with Bearer authentication:
 
 ```json
 {
@@ -245,37 +245,37 @@ Replace the date and time with values appropriate for your demonstration clock. 
 
 ```text
 MediTrack-Capstone/
-├── client/
-│   ├── src/
-│   │   ├── components/        # Shared UI components
-│   │   ├── pages/             # Auth, dashboard, medicine form
-│   │   ├── utils/             # API client, reminders, validation
-│   │   ├── App.jsx            # Client routing
-│   │   └── styles.css         # Responsive dashboard styles
-│   ├── vite.config.js         # Local API proxy
-│   ├── .env.example
-│   └── package.json
-├── server/
-│   ├── src/
-│   │   ├── config/            # Database connection
-│   │   ├── controllers/       # Auth and medicine business logic
-│   │   ├── middleware/        # Authentication and error handling
-│   │   ├── models/            # Mongoose schemas
-│   │   ├── routes/            # REST endpoints
-│   │   ├── utils/             # Server validation
-│   │   ├── app.js             # Express configuration
-│   │   ├── server.js          # Startup and database connection
-│   │   └── openapi.js         # Swagger add-on, if installed
-│   ├── scripts/               # Seed and integration/HTTP checks
-│   ├── tests/                 # Automated tests
-│   ├── .env.example
-│   └── package.json
-├── docs/                      # Technical and submission documentation
-├── postman/                   # Importable Postman collection
-├── screenshots/               # Actual application screenshot evidence
-├── .gitignore
-├── package.json               # Root installation, build and test scripts
-└── README.md
+â”œâ”€â”€ client/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ components/        # Shared UI components
+â”‚   â”‚   â”œâ”€â”€ pages/             # Auth, dashboard, medicine form
+â”‚   â”‚   â”œâ”€â”€ utils/             # API client, reminders, validation
+â”‚   â”‚   â”œâ”€â”€ App.jsx            # Client routing
+â”‚   â”‚   â””â”€â”€ styles.css         # Responsive dashboard styles
+â”‚   â”œâ”€â”€ vite.config.js         # Local API proxy
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â””â”€â”€ package.json
+â”œâ”€â”€ server/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ config/            # Database connection
+â”‚   â”‚   â”œâ”€â”€ controllers/       # Auth and medicine business logic
+â”‚   â”‚   â”œâ”€â”€ middleware/        # Authentication and error handling
+â”‚   â”‚   â”œâ”€â”€ models/            # Mongoose schemas
+â”‚   â”‚   â”œâ”€â”€ routes/            # REST endpoints
+â”‚   â”‚   â”œâ”€â”€ utils/             # Server validation
+â”‚   â”‚   â”œâ”€â”€ app.js             # Express configuration
+â”‚   â”‚   â”œâ”€â”€ server.js          # Startup and database connection
+â”‚   â”‚   â””â”€â”€ openapi.js         # Swagger add-on, if installed
+â”‚   â”œâ”€â”€ scripts/               # Seed and integration/HTTP checks
+â”‚   â”œâ”€â”€ tests/                 # Automated tests
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â””â”€â”€ package.json
+â”œâ”€â”€ docs/                      # Technical and submission documentation
+â”œâ”€â”€ postman/                   # Importable Postman collection
+â”œâ”€â”€ screenshots/               # Actual application screenshot evidence
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ package.json               # Root installation, build and test scripts
+â””â”€â”€ README.md
 ```
 
 ## 11. Local installation and execution
@@ -321,12 +321,12 @@ VITE_API_URL=/api
 
 Run two VS Code terminals, both at the project root:
 
-**Terminal 1 — backend**
+**Terminal 1 â€” backend**
 ```powershell
 npm run dev --prefix server
 ```
 
-**Terminal 2 — frontend**
+**Terminal 2 â€” frontend**
 ```powershell
 npm run dev --prefix client
 ```
@@ -454,21 +454,6 @@ Capture **four to six actual screenshots** using the running application with fi
 | `screenshots/05-edit-medicine.png` | Edit medicine form |
 | `screenshots/06-taken.png` | Successful mark-as-taken state |
 
-After capturing the six PNGs, enable the Markdown image gallery below by removing the surrounding HTML comment markers. Never use old fixture previews as evidence of the final live deployment.
-
-<!--
-### Login
-![MediTrack login](screenshots/01-login.png)
-### Registration
-![MediTrack registration](screenshots/02-register.png)
-### Professional dashboard
-![MediTrack dashboard](screenshots/03-dashboard.png)
-### Add medicine
-![Add medicine](screenshots/04-add-medicine.png)
-### Edit medicine
-![Edit medicine](screenshots/05-edit-medicine.png)
-### Mark as taken
-![Medicine marked Taken](screenshots/06-taken.png)
 -->
 
 ## 16. Security, limitations and scope
@@ -505,7 +490,7 @@ Final submission checklist:
 - [ ] Confirm standard Render startup and remove temporary diagnostics safely.
 - [ ] Run final Postman and automated tests; record results and audit current dependencies.
 - [ ] If Swagger is included, verify local and hosted documentation and Bearer authorization.
-- [ ] Capture 4–6 actual screenshots and enable the README gallery.
+- [ ] Capture 4â€“6 actual screenshots and enable the README gallery.
 - [ ] Register/verify the working fictional demo login and document it.
 - [ ] Review the AI-usage record and add your actual verification observations.
 - [ ] Push final documentation/code to GitHub and check the rendered README.
@@ -515,4 +500,20 @@ Final submission checklist:
 
 MediTrack brings together frontend development, backend routing, middleware, authentication, authorization, database modeling, CRUD, algorithmic thinking, API validation, testing, version control and cloud deployment. The project demonstrates the end-to-end lifecycle of a MERN application, from local development to a hosted web service, while emphasizing maintainable source structure, responsible AI assistance and user-specific data access.
 
-**Acknowledgment:** She Builds — Team Everest capstone learning program.
+**##👩‍💻 Developed By**
+
+Abhinaya Kuchi
+B.Tech – Artificial Intelligence & Data Science
+Prathyusha Engineering College
+
+- GitHub: "Abhinaya Kuchi" (https://github.com/abhinayakuchi-source)
+- LinkedIn: "Abhinaya Kuchi" (https://www.linkedin.com/)
+- LeetCode: "Abhinaya980" (https://leetcode.com/u/Abhinaya980/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
+
+Thank you for visiting this repository!
+
+**Acknowledgment:** She Builds â€” Team Everest capstone learning program.
