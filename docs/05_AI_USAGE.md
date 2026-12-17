@@ -3,7 +3,7 @@
 **Project:** MediTrack — Medicine Reminder and Tracking System  
 **Program:** She Builds | Team Everest  
 **Student:** Abhinaya Kuchi  
-**AI tool:** ChatGPT  
+**AI tool:** ChatGPT, Google Gemini 
 **Project stack:** MongoDB, Express.js, React and Node.js (MERN)  
 **Last updated:** 17 December 2026
 
