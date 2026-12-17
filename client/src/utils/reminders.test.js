@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reminderLabel,localDate,localTime,sortMedicines} from './reminders.js';
+import {reminderLabel,localDate,localTime,sortMedicines,dashboardSchedule} from './reminders.js';
 import {validateMedicine,validateAuth} from './validation.js';
 const now=new Date(2026,5,16,10,15,0);
 const record=(date,time,status='Pending')=>({date,time,status});
@@ -12,3 +12,14 @@ test('future day and future time are Upcoming',()=>{assert.equal(reminderLabel(r
 test('previous day is Missed; Taken takes priority',()=>{assert.equal(reminderLabel(record('2026-06-15','23:59'),now),'Missed');assert.equal(reminderLabel(record('2026-06-15','23:59','Taken'),now),'Taken');});
 test('sort date then time without mutating input',()=>{const rows=[record('2026-06-17','06:00'),record('2026-06-16','11:00'),record('2026-06-16','08:00')];assert.equal(sortMedicines(rows)[0].time,'08:00');assert.equal(rows[0].time,'06:00');});
 test('form validation checks invalid dates and byte limit',()=>{assert.ok(validateMedicine({medicineName:'',dosage:'x',date:'2026-02-30',time:'25:00',notes:''}).date);assert.ok(validateAuth({name:'Demo',email:'d@example.com',password:'é'.repeat(40)},true).password);});
+
+test('after save, dashboard opens the saved day including future and past dates',()=>{
+  assert.deepEqual(dashboardSchedule('2026-06-18',now),{day:'2026-06-18',mode:'date'});
+  assert.deepEqual(dashboardSchedule('2026-06-15',now),{day:'2026-06-15',mode:'date'});
+  assert.deepEqual(dashboardSchedule('2026-06-16',now),{day:'2026-06-16',mode:'today'});
+});
+test('missing, malformed or impossible saved dates default to today',()=>{
+  for(const value of [undefined,null,'2026-02-30','invalid','2026-6-16']){
+    assert.deepEqual(dashboardSchedule(value,now),{day:'2026-06-16',mode:'today'});
+  }
+});

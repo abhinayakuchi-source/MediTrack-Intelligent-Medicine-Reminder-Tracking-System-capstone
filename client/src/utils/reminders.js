@@ -7,6 +7,17 @@ export function localDate(date = new Date()) {
 export function localTime(date = new Date()) {
   return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+// Select the saved date instead of silently returning to today's schedule.
+export function dashboardSchedule(savedDate, now = new Date()) {
+  const today = localDate(now);
+  const parsed = new Date(savedDate + 'T00:00:00Z');
+  const valid = typeof savedDate === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(savedDate) &&
+    Number.isFinite(parsed.getTime()) &&
+    parsed.toISOString().slice(0, 10) === savedDate;
+  const day = valid ? savedDate : today;
+  return { day, mode: day === today ? 'today' : 'date' };
+}
 export function reminderLabel(medicine, now = new Date()) {
   if (medicine.status === 'Taken') return 'Taken';
   const scheduled = new Date(`${medicine.date}T${medicine.time}:00`);

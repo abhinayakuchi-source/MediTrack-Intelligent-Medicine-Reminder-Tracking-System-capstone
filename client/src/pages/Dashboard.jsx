@@ -4,7 +4,7 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import { request } from '../utils/api.js';
 import {
   localDate, localTime, displayDate, displayTime, reminderLabel,
-  sortMedicines, DUE_WINDOW_MINUTES
+  sortMedicines, DUE_WINDOW_MINUTES, dashboardSchedule
 } from '../utils/reminders.js';
 import './dashboard.css';
 
@@ -54,8 +54,9 @@ function ScheduleSummary({ counts, total, ready, completion, range }) {
 export default function Dashboard({ token, user }) {
   const location = useLocation();
   const [now, setNow] = useState(() => new Date());
-  const [day, setDay] = useState(() => localDate());
-  const [mode, setMode] = useState('today');
+  // Open the date just saved by MedicineForm, including past/future dates.
+  const [day, setDay] = useState(() => dashboardSchedule(location.state?.scheduleDate).day);
+  const [mode, setMode] = useState(() => dashboardSchedule(location.state?.scheduleDate).mode);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -84,6 +85,7 @@ export default function Dashboard({ token, user }) {
         const result = await request('/medicines' + (selected ? '?date=' + encodeURIComponent(selected) : ''), {
           token, signal: controller.signal
         });
+        if (!Array.isArray(result)) throw new Error('Invalid medicine list received from the server.');
         if (!controller.signal.aborted) setItems(result);
       } catch (err) {
         if (!controller.signal.aborted) setError(err.message);
@@ -92,7 +94,7 @@ export default function Dashboard({ token, user }) {
       }
     })();
     return () => controller.abort();
-  }, [token, selected, refresh]);
+  }, [token, selected, refresh, location.key]);
 
   // Derive summary metrics from the selected schedule, not only filtered rows.
   const labeled = useMemo(
@@ -102,7 +104,7 @@ export default function Dashboard({ token, user }) {
   const counts = labeled.reduce((a, m) => ({ ...a, [m.label]: (a[m.label] || 0) + 1 }), {});
   const visible = labeled.filter(m =>
     (filter === 'All' || m.label === filter) &&
-    [m.medicineName, m.dosage, m.notes].some(s => s.toLowerCase().includes(search.trim().toLowerCase()))
+    [m.medicineName, m.dosage, m.notes].some(s => String(s ?? '').toLowerCase().includes(search.trim().toLowerCase()))
   );
   const completion = labeled.length ? Math.round((counts.Taken || 0) * 100 / labeled.length) : 0;
   const ready = !loading && (!error || items.length > 0);
@@ -195,6 +197,8 @@ export default function Dashboard({ token, user }) {
             <select aria-label="Filter by reminder" value={filter} onChange={e => setFilter(e.target.value)}>
               {['All', 'Upcoming', 'Due Now', 'Missed', 'Taken'].map(s => <option key={s}>{s}</option>)}
             </select>
+            <button type="button" className="small-button" disabled={loading || !!busy}
+              onClick={() => setRefresh(v => v + 1)}>Refresh</button>
           </div>
         </div>
 
