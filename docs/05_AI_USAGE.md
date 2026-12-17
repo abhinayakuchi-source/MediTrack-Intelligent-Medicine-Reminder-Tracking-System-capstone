@@ -10,7 +10,7 @@
 ### Task 1 — Understand the brief and design the MERN application
 
 **Actual prompt:**  
-> This is the capstone project give me this project in an advanced level with clear files and techniques by clearly observing this uploaded pdf
+> This is the capstone project give me this project in an advanced level with clear files and techniques by clearly observing this uploaded pdf. what i have to learn form this
 
 **AI assistance:** Interpreted the uploaded assignment brief and prepared a modular React/Express/Mongoose implementation with registration, login, user-specific medicine CRUD, a dashboard, and supporting documentation.
 
@@ -62,7 +62,7 @@ This prompt accompanied Render logs showing “bad auth : authentication failed,
 **Actual prompts:**  
 > Swagger is already taught to us
 
-> Give me full aap.js
+> Give me correct app.js
 
 > Jwt token
 
@@ -77,7 +77,7 @@ This prompt accompanied Render logs showing “bad auth : authentication failed,
 ### Task 6 — Final documentation and evidence
 
 **Actual prompt:**  
-> What i ah e to add in docs ai uasage and also screenshot shots and send me a detailed readme that contains all information about the project detailed in an professional way and also all live application and deployments
+> What i have to add in docs ai usage and also screenshots and send me a detailed readme that contains all information about the project detailed in an professional way and also all live application and deployments
 
 **AI assistance:** Drafted the README, documented actual project prompts and provided a structured screenshot capture and final submission guide.
 
