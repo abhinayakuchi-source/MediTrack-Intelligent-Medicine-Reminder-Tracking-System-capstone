@@ -3,7 +3,7 @@
 **Project:** MediTrack — Medicine Reminder and Tracking System  
 **Program:** She Builds, Team Everest  
 **Student:** Abhinaya Kuchi  
-**AI tool:** ChatGPT  
+**AI tool:** ChatGPT , Google Gemini
 **Purpose:** Document the real AI-assisted tasks, technical decisions, validation, corrections and learning throughout the MERN capstone lifecycle.
 
 ## 1. AI assistance and project ownership
