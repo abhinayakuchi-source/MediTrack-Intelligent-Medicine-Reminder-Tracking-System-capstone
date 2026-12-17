@@ -3,7 +3,6 @@
 **MediTrack | Medicine Reminder Application**  
 Full-stack MERN + AI-assisted development | Educational demo only.
 
-You received a complete source project, not an installed app. Extract the ZIP on your computer, open the `MediTrack-Capstone` folder in VS Code and follow this order.
 
 ## 1. Get the project working
 1. Read [README.md](README.md) and [Windows/VS Code setup](docs/01_SETUP.md).
@@ -23,5 +22,3 @@ You received a complete source project, not an installed app. Extract the ZIP on
 
 ## 3. Before submission
 Run the app against your own database, run/import the Postman collection, confirm data isolation with two accounts, create your own screenshots/screens recording, and publish the repository and live link. The supplied screenshot previews (if present) use fictional fixture data; replace them with your own real end-to-end captures. The project is not medical software and must not contain real health or personal data.
-
-Do not submit the ZIP blindly: understand each file and be able to change or explain it. Do not submit .env or node_modules.
