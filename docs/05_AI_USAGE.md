@@ -1,138 +1,390 @@
-# AI Usage, Implementation and Verification
+# Responsible AI Usage Documentation
 
-**Project:** MediTrack — Medicine Reminder and Tracking System  
-**Program:** She Builds | Team Everest  
-**Student:** Abhinaya Kuchi  
-**AI tool:** ChatGPT, Google Gemini 
-**Project stack:** MongoDB, Express.js, React and Node.js (MERN)  
-**Last updated:** 17 December 2026
+## MediTrack 2.0 — Smart Family Medicine Reminder and Tracking System
 
-## 1. Purpose of AI-Assisted Development
+**Developer:** Abhinaya Kuchi  
+**Program:** She Builds — Team Everest  
+**Project Type:** MERN Stack Capstone  
+**AI Tool Used:** ChatGPT
 
-ChatGPT was used as a development and learning assistant throughout the capstone lifecycle, from requirements analysis and solution design to implementation, debugging, testing, deployment and documentation. AI-assisted code and technical recommendations were evaluated using application behavior, automated test results, API responses and deployment logs.
+---
 
-The purpose of using AI was to improve implementation quality, understand technical concepts and address development challenges while maintaining the defined capstone scope. The student is responsible for reviewing the implementation, protecting credentials, verifying the final application and explaining the project during the demonstration.
+## 1. Purpose of AI Assistance
 
-MediTrack is an educational application intended for use with fictional sample records, not a clinically validated medical product.
+Artificial Intelligence was used as a development, learning, and problem-solving assistant throughout the MediTrack project.
 
-## 2. Actual Prompts, Implementation and Verification
+The primary objective of using AI was to understand software development concepts, improve implementation quality, identify technical issues, generate structured solutions, and support project verification.
 
-**Prompt record:** The following prompts are professional paraphrases of requests and follow-up discussions from the actual project development session. They preserve the original technical intent, but are not verbatim chat quotations. The implementation and verification entries describe the work performed and evidence available; they do not represent newly executed tests.
+AI assistance was incorporated across problem identification, solution design, development, testing, deployment, enhancement, and documentation.
 
-### Prompt 1 — Requirements analysis and MERN architecture
+AI-generated suggestions were reviewed, adapted, and tested according to the project requirements.
 
-**Prompt:**  
-> Analyze the supplied capstone requirements and design a structured, maintainable MERN application for managing medicine schedules. Explain the system architecture, project organization, database design, REST API structure and implementation techniques within the permitted project scope.
+---
 
-**Implementation:** Interpreted the brief, designed the client-server architecture and organized the React interface, Express routes and controllers, Mongoose models, middleware and validation utilities. The application supports registration, login, and authenticated medicine management.
+## 2. Actual Prompt Sessions, Implementation and Verification
 
-**Verification:** The initial project build succeeded. The original verification record reports eight frontend and eight backend tests passed, together with a browser smoke test using fictional data and a test-only model adapter.
+The following prompt sessions are professionally reformulated summaries of the actual requests made during the development of MediTrack. They are not verbatim conversation transcripts.
 
-**Learning outcome:** Understanding application layering, request-response communication, database models, routing and separation of concerns.
+### Prompt Session 1 — Project Planning and Full-Stack Development
 
-### Prompt 2 — JWT authentication and authorization
+**Prompt:**
 
-**Prompt:**  
-> Explain how authentication, authorization, protected routing and middleware are implemented in MediTrack. Ensure passwords are hashed, authenticated requests use JWTs and users can manage only their own medicine records.
+Develop an advanced MERN stack medicine reminder application for my She Builds capstone project. Provide a structured implementation with frontend, backend, database management, authentication, authorization, REST APIs, testing, and deployment guidance.
 
-**Implementation:** Used bcrypt for password hashing, JWTs for authentication, Express middleware for token verification, and owner-scoped database queries for authorization. Protected routes support creating, viewing, editing, deleting and marking medicine records as Taken.
+**Implementation:**
 
-**Verification:** Backend tests checked password hashing, valid and invalid JWTs, expired tokens, input validation and owner-based API access. The HTTP contract was tested with a test-only in-memory model adapter. The Postman collection includes positive and negative authentication scenarios.
+- Established the React frontend and Express backend.
+- Designed MongoDB data models.
+- Implemented registration and login.
+- Developed medicine CRUD operations.
+- Integrated JWT authentication and bcrypt password hashing.
+- Structured the project into reusable modules.
 
-**Learning outcome:** Distinguishing authentication (verifying identity) from authorization (controlling access to resources).
+**Verification:**
 
-### Prompt 3 — Professional dashboard and user interface
+- Started the frontend and backend locally.
+- Established MongoDB connectivity.
+- Verified registration and login.
+- Accessed the medicine dashboard.
+- Tested medicine management functionality.
 
-**Prompt:**  
-> Improve the MediTrack dashboard with a professional, responsive interface, clear medicine status indicators, completion summaries, intuitive navigation and consistent form styling without changing the required application functionality.
+**Learning Outcome:**
 
-**Implementation:** Improved the React components and CSS for the dashboard, navigation, forms, status cards, date selection, search and filters. The design uses a consistent teal theme and clear visual feedback.
+Understood MERN architecture, client-server communication, database integration, and authentication.
 
-**Verification:** The Vite production build succeeded. Actual student-provided screenshots show the login page, dashboard and add/edit medicine forms.
+---
 
-**Learning outcome:** Applying component-based UI design, responsive styling, usability and visual hierarchy while preserving the existing API contract.
+### Prompt Session 2 — Professional Dashboard Enhancement
 
-### Prompt 4 — MongoDB Atlas and Render deployment troubleshooting
+**Prompt:**
 
-**Prompt:**  
-> Diagnose the MongoDB Atlas connection errors occurring during Render deployment. Explain how to configure environment variables, validate the connection URI, review DNS and network access, and resolve database authentication failures securely.
+Improve the MediTrack dashboard with a professional user interface that displays medicine schedules, reminder statuses, completion statistics, and accessible management controls.
 
-**Implementation:** Investigated missing environment variables, an invalid SRV hostname, network access restrictions and MongoDB authentication errors. Distinguished the local VS Code environment from Render's production environment, inspected non-secret URI fields and used a direct MongoDB driver connection test to isolate the authentication error.
+**Implementation:**
 
-**Verification:** Render logs showed the sequence of missing URI, DNS resolution, server selection and authentication failures. The student subsequently confirmed successful deployment and supplied the hosted application URL. A later screenshot shows the login page at that Render URL.
+- Redesigned the dashboard layout.
+- Added status summary cards.
+- Added completion progress indicators.
+- Improved navigation and form organization.
+- Introduced search and filtering controls.
 
-**Learning outcome:** Diagnosing configuration, network and authentication problems independently of business logic, and understanding the role of cloud environment variables.
+**Verification:**
 
-### Prompt 5 — Swagger/OpenAPI integration and endpoint correction
+Application screenshots demonstrated the updated layout, summary counts, reminder classifications, and medicine management controls.
 
-**Prompt:**  
-> Configure Swagger/OpenAPI documentation for the existing REST API endpoints, including authentication and protected medicine operations. Resolve the API endpoint not found error and explain how Bearer JWT authentication is used for interactive API testing.
+**Learning Outcome:**
 
-**Implementation:** Prepared the OpenAPI specification for nine existing operations, added Swagger UI and registered the documentation routes before the API-not-found and application fallback handlers. Documented authorization through a Bearer JWT security scheme.
+Developed knowledge of React components, responsive design, UI state management, and data visualization.
 
-**Verification:** The student confirmed that Swagger and the provided Postman requests work. The actual Swagger screenshot displays the health, authentication and medicine routes, including GET, POST, PUT, DELETE and PATCH operations.
+---
 
-**Learning outcome:** Understanding API contracts, HTTP methods, middleware ordering and interactive API documentation.
+### Prompt Session 3 — Dashboard Debugging and Reminder Classification
 
-### Prompt 6 — API testing and defect verification
+**Prompt:**
 
-**Prompt:**  
-> Explain how to verify the application's REST API using Postman, including registration, login, JWT-protected requests, medicine CRUD operations, invalid inputs and authorization failures. Record the test results and distinguish successful responses from expected error responses.
+The dashboard does not update correctly after adding medicines, and all entries appear as Pending. Identify the issues and implement correct data refresh and reminder classification logic.
 
-**Implementation:** Used the supplied Postman collection and its assertions to validate HTTP response codes, response contracts, token handling and medicine operations. The development verification process corrected a collection variable collision and reran the test collection.
+**Implementation:**
 
-**Verification:** The student's actual Postman runner screenshot shows 40 passed assertions, zero failed assertions and zero errors against a local backend at `127.0.0.1:5050`. The original development runner separately recorded 27 requests and 40 assertions using a test-only adapter.
+- Reviewed frontend and backend integration.
+- Improved dashboard refresh behavior.
+- Implemented Upcoming, Due Now, Missed, and Taken classifications.
+- Introduced a 15-minute demonstration reminder window.
+- Updated completion statistics based on recorded status.
 
-**Learning outcome:** Designing positive, negative and boundary test scenarios and validating API behavior systematically before submission.
+**Verification:**
 
-### Prompt 7 — Dashboard refresh and reminder status correction
+The revised dashboard displayed different reminder categories and completion counts based on scheduled times and recorded Taken status.
 
-**Prompt:**  
-> Investigate why newly added medicine records are not reflected in the dashboard and why reminder entries continue to display Pending. Correct the data refresh, saved-date navigation and time-based reminder status logic, and verify that the existing medicine actions remain functional.
+Automated tests were added for reminder classification and boundary conditions.
 
-**Implementation:** Updated the frontend API handling, dashboard refresh, date selection after saving, and reminder utilities. The dashboard now calculates time-based display labels from the scheduled time: Upcoming before the scheduled time, Due Now from the scheduled time until less than 15 minutes late, and Missed from 15 minutes late onward. Taken takes priority. The backend retains the stored Pending/Taken values. The reminder window is an application tracking rule, not medical guidance.
+**Learning Outcome:**
 
-**Verification:** The update's recorded automated test run reports 24 passed tests (16 frontend and eight backend) and a successful production build. The student's subsequent dashboard screenshot shows nine entries: three Upcoming, one Due Now, three Missed and two Taken, with 22% completion. This is evidence of the displayed status categories and completion calculation, not proof of every end-to-end flow.
+Understood the difference between stored database status and dynamically calculated UI status, as well as frontend state synchronization.
 
-**Learning outcome:** Understanding derived UI state, fresh API requests, timestamp comparisons, boundary conditions, and the difference between database status and display status.
+---
 
-## 3. Consolidated Verification Evidence
+### Prompt Session 4 — Swagger and REST API Documentation
 
-| Verification activity | Recorded result | Evidence / scope |
-|---|---|---|
-| Initial frontend tests | 8 passed | Original `docs/TEST_RESULTS.md` |
-| Initial backend tests | 8 passed | Original `docs/TEST_RESULTS.md`; HTTP testing used a test-only model adapter |
-| Original API collection run | 27 requests; 40 assertions passed | Development runner; test-only adapter |
-| Updated frontend tests | 16 passed, 0 failed | Dashboard update test output |
-| Updated backend tests | 8 passed, 0 failed | Dashboard update test output; test-only HTTP adapter |
-| Updated production build | Successful | Vite build output |
-| Actual Postman run | 40 passed, 0 failed, 0 errors | Student-provided runner screenshot; local API at port 5050 |
-| Swagger | Working, as reported by student | Actual Swagger UI screenshot |
-| Dashboard | Four display status categories and 22% completion visible | Actual student-provided dashboard screenshot |
-| Cloud deployment | Successful, as reported by student | Render deployment confirmation and hosted login screenshot |
-| Final presentation | 15 slides, six actual application screenshots | Revised presentation and slide verification |
+**Prompt:**
 
-The tests using the in-memory model adapter do not independently verify real MongoDB Atlas connectivity or persistence. The hosted application's final commit and full end-to-end operation after the last update were not independently retested during preparation of this document. Verification should be repeated against the final submitted version where necessary.
+Integrate Swagger and OpenAPI documentation into my existing MediTrack backend. Resolve the API endpoint not found issue and ensure that the application routes remain accessible.
 
-## 4. Responsible AI Practices
+**Implementation:**
 
-- Review AI-generated code and technical suggestions before integrating them into the project.
-- Verify AI output against the project requirements, application behavior, automated tests and API responses.
-- Keep the implementation within the approved capstone scope and clearly identify future enhancement ideas as proposals.
-- Do not share database passwords, full connection strings, API keys, JWTs or real health information in prompts, documentation, screenshots or GitHub.
-- Use fictional medicine schedules and demonstration accounts for testing.
-- Distinguish student-confirmed results from automated test evidence and test-only data adapters.
-- Document defects, corrections and retest results rather than assuming AI-generated changes are correct.
-- Use AI to strengthen understanding; the student should be able to explain the architecture, code flow and technical decisions during the viva.
+- Added the OpenAPI specification.
+- Integrated Swagger UI with Express.
+- Documented authentication and medicine APIs.
+- Configured API documentation routes.
+- Extended the specification for V2 features.
 
-## 5. Project References
+**Verification:**
 
-- **GitHub repository:** [MediTrack-MERN-Capstone](https://github.com/abhinayakuchi-source/MediTrack-MERN-Capstone)
-- **Live application:** [MediTrack on Render](https://meditrack-mern-capstone.onrender.com/login)
-- **Swagger documentation:** [MediTrack REST API](https://meditrack-mern-capstone.onrender.com/api-docs/)
-- **Health endpoint:** [API health check](https://meditrack-mern-capstone.onrender.com/api/health)
-- **Evidence:** Original test record, dashboard update test output, actual application screenshots, Postman runner screenshot and deployment logs.
+Swagger was opened successfully during the original project demonstration.
 
-## 6. Learning Summary
+The V2 OpenAPI specification is included in the updated source code. Availability of all extended live routes depends on successful deployment of the updated backend.
 
-The project demonstrates how AI assistance can support a complete software development lifecycle without replacing technical understanding or verification. The development process involved MERN architecture, component-based design, REST APIs, database models, authentication, authorization, debugging, testing, version control and cloud deployment. The reported failures and their subsequent corrections provided practical learning opportunities and helped identify the importance of validating implementation decisions with evidence.
+**Learning Outcome:**
+
+Understood OpenAPI specification, Swagger documentation, Express middleware ordering, and API route management.
+
+---
+
+### Prompt Session 5 — Family Profile Management
+
+**Prompt:**
+
+Extend MediTrack so that users can separately manage medicine schedules for themselves, their children, and both parents. Provide family profiles and family-specific reminder functionality.
+
+**Implementation:**
+
+- Created the FamilyMember data model.
+- Added family profile management APIs.
+- Introduced parent, child, and individual profile selection.
+- Associated medicine records with family profiles.
+- Applied authenticated ownership validation.
+- Implemented profile archiving and restoration.
+
+**Verification:**
+
+The updated application screenshots demonstrated the My Family page, profile creation controls, family relationship selection, and family-specific dashboard views.
+
+The supplied automated tests include family ownership and authorization checks.
+
+**Learning Outcome:**
+
+Developed understanding of document references, one-to-many relationships, modular APIs, and ownership-based authorization.
+
+---
+
+### Prompt Session 6 — Monthly Filtering and Analytical Features
+
+**Prompt:**
+
+Enhance the dashboard to display medicine schedules by current month, selected month, individual family member, children, and both parents. Suggest additional features that improve the usefulness of the application.
+
+**Implementation:**
+
+- Added current-month and selected-month filters.
+- Combined family and date filtering.
+- Added family completion analytics.
+- Implemented recurring schedules.
+- Added CSV export functionality.
+
+**Verification:**
+
+Dashboard screenshots showed the new family and month filtering controls.
+
+Automated tests covered calendar month boundaries, recurring schedule generation, and family grouping.
+
+**Learning Outcome:**
+
+Understood date-range queries, combined filtering, data aggregation, derived analytics, and report generation.
+
+---
+
+### Prompt Session 7 — Notifications and Stock Management
+
+**Prompt:**
+
+Extend MediTrack with family reminder notifications and additional features for tracking sample medicine stock and refill requirements.
+
+**Implementation:**
+
+- Introduced notification management.
+- Added notification history and read status.
+- Implemented reminder event deduplication.
+- Created an inventory management module.
+- Added remaining-unit and low-stock threshold controls.
+
+**Verification:**
+
+The updated application displayed notification navigation and the Refill and Stock page.
+
+The supplied automated tests covered notification deduplication and inventory API behavior using test models.
+
+No claim is made that background notifications are guaranteed when the website is closed.
+
+**Learning Outcome:**
+
+Understood event-based application logic, inventory management, notification deduplication, and modular feature development.
+
+---
+
+### Prompt Session 8 — API Testing and Verification
+
+**Prompt:**
+
+Guide me through testing MediTrack using Postman. Verify authentication, CRUD operations, authorization, family profiles, monthly filters, notifications, and other updated endpoints. Help identify and resolve failed test assertions.
+
+**Implementation:**
+
+- Created and reviewed separate Postman collections.
+- Added positive and negative API test cases.
+- Used synthetic test accounts.
+- Configured JWT authorization.
+- Captured request and response assertions.
+- Investigated duplicate registration and HTTP 404 failures.
+
+**Verification:**
+
+The original collection contains 27 requests and 40 test assertions.
+
+The V2 collection contains 16 requests and 19 test assertions.
+
+An earlier local Postman run recorded 40 passing assertions for the original collection.
+
+The latest shared live run identified registration conflicts and unavailable V2 endpoints.
+
+These issues were documented for correction and retesting rather than reported as successful tests.
+
+**Learning Outcome:**
+
+Understood HTTP status codes, response validation, test sequencing, collection variables, regression testing, and defect identification.
+
+---
+
+### Prompt Session 9 — Cloud Deployment Troubleshooting
+
+**Prompt:**
+
+Identify why my MediTrack Render deployment fails when connecting to MongoDB Atlas. Guide me through environment configuration, database authentication, deployment settings, and final application verification.
+
+**Implementation:**
+
+- Reviewed deployment logs.
+- Identified database connectivity and authentication errors.
+- Corrected MongoDB Atlas configuration.
+- Reviewed private environment variables.
+- Configured Render build and start commands.
+- Verified the API health endpoint.
+- Investigated Git synchronization and V2 deployment issues.
+
+**Verification:**
+
+The original MediTrack application was successfully deployed on Render.
+
+The deployed health endpoint returned HTTP 200 during Postman testing.
+
+The latest V2 feature deployment requires confirmation that all extended API routes are available.
+
+**Learning Outcome:**
+
+Developed practical knowledge of cloud deployment, environment configuration, database authentication, application startup, and deployment debugging.
+
+---
+
+## 3. AI Assistance Summary
+
+| Development Phase | AI Contribution |
+|---|---|
+| Problem Identification | Problem analysis and solution planning |
+| Solution Design | Architecture, requirements, and database design |
+| Development | Code generation and implementation guidance |
+| UI Enhancement | Dashboard and responsive layout improvements |
+| Debugging | Error analysis and troubleshooting |
+| Testing | Test case design and result interpretation |
+| Deployment | Cloud configuration and deployment guidance |
+| Documentation | README and technical documentation |
+| Presentation | Structured presentation and demonstration planning |
+
+---
+
+## 4. Verification Evidence
+
+The supplied MediTrack V2 automated testing record reports:
+
+| Verification Area | Recorded Result |
+|---|---|
+| Frontend Automated Tests | 18 passed |
+| Backend Automated Tests | 13 passed |
+| Total Automated Tests | 31 passed |
+| Production Build | Successful |
+| Original Local Postman Assertions | 40 passed |
+| Latest Live Original Collection | 37 of 40 passed |
+| Latest Live V2 Collection | 6 of 19 passed |
+
+Automated HTTP testing used test-only models. The live Postman failures require correction and retesting before final acceptance.
+
+Additional evidence is available in the screenshots directory, API collections, technical documentation, and V2 test results.
+
+---
+
+## 5. Human Contribution
+
+My responsibilities throughout the project included:
+
+- Identifying the project requirements.
+- Reviewing AI-generated suggestions.
+- Understanding the implementation.
+- Configuring the development environment.
+- Managing database connectivity.
+- Running application services.
+- Performing manual application testing.
+- Executing Postman collections.
+- Reviewing deployment logs.
+- Identifying and reporting errors.
+- Capturing actual screenshots.
+- Maintaining the GitHub repository.
+- Preparing the project demonstration.
+
+AI assistance supported these activities but did not replace human review, decision-making, learning, and verification.
+
+---
+
+## 6. Responsible AI Practices
+
+The project followed these responsible development principles:
+
+- Review and understand generated code before use.
+- Validate AI suggestions against project requirements.
+- Test generated implementations.
+- Avoid publishing unverified claims.
+- Use fictional sample records.
+- Protect application credentials and environment variables.
+- Avoid sharing actual medical records.
+- Review access control and authorization logic.
+- Document limitations and unresolved issues.
+- Maintain human oversight throughout development.
+
+Credentials must be kept private, and any credential accidentally exposed in a screenshot or conversation should be rotated.
+
+---
+
+## 7. Skills Developed Through AI-Assisted Learning
+
+- React frontend development.
+- Node.js and Express backend development.
+- MongoDB and Mongoose.
+- REST API design.
+- JWT authentication.
+- Password hashing.
+- Frontend state management.
+- Database relationships.
+- Family-based filtering.
+- Date and month filtering.
+- Dashboard analytics.
+- Swagger and OpenAPI.
+- Postman API testing.
+- Debugging and defect resolution.
+- Git and GitHub.
+- Render cloud deployment.
+- Technical documentation.
+
+---
+
+## 8. Conclusion
+
+AI assistance played a significant role in supporting the development and enhancement of MediTrack 2.0.
+
+It helped accelerate technical learning, improve implementation quality, troubleshoot development issues, and expand the original medicine reminder application into a family-oriented scheduling platform.
+
+The project demonstrates a balanced approach to AI-assisted software development through human participation, practical implementation, testing, critical evaluation, and responsible documentation.
+
+---
+
+**Developer:** Abhinaya Kuchi
+
+**Project:** MediTrack 2.0
+
+**Program:** She Builds — Team Everest
