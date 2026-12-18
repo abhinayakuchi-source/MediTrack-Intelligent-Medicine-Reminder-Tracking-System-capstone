@@ -28,6 +28,7 @@ export default function AuthPage({register=false,onSuccess,notice}) {
       <Field name="email" label="Email address" error={errors.email}><input type="email" autoComplete="email" value={values.email} onChange={change} placeholder="demo@example.com" required/></Field>
       <Field name="password" label="Password" error={errors.password}><input type={show?'text':'password'} autoComplete={register?'new-password':'current-password'} value={values.password} onChange={change} placeholder="Enter your password" required/></Field>
       <label className="check"><input type="checkbox" checked={show} onChange={e=>setShow(e.target.checked)}/> Show password</label>
+      {!register&&<p className="v2-forgot"><Link to="/forgot-password">Forgot password?</Link></p>}
       <button className="primary full" disabled={busy}>{busy?'Please wait…':register?'Create account':'Sign in'}</button>
       </form><p className="auth-switch">{register?'Already registered?':'New to MediTrack?'} <Link to={register?'/login':'/register'}>{register?'Sign in':'Create an account'}</Link></p>
       <p className="auth-footer">Private workspace • Sample data only</p></div></section>

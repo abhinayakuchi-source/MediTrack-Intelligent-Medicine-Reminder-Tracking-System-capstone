@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import User from '../src/models/User.js';
 import Medicine from '../src/models/Medicine.js';
 import {isDateOnly,isTime,isPassword,medicineInput} from '../src/utils/validation.js';
+import {installMemoryModels} from './memoryModels.js';
 import {requireAuth} from '../src/middleware/auth.js';
 const sample={medicineName:' Sample A ',dosage:'1 demo unit',date:'2026-06-16',time:'08:00',notes:' demo '};
 test('calendar dates, leap day and time validation',()=>{assert.equal(isDateOnly('2024-02-29'),true);assert.equal(isDateOnly('2026-02-29'),false);assert.equal(isDateOnly('2026-02-30'),false);assert.equal(isTime('23:59'),true);assert.equal(isTime('24:00'),false);});
@@ -14,4 +15,11 @@ test('reject missing, broken date/time and excessive notes',()=>{for(const inval
 test('bcrypt limit is 72 UTF-8 bytes',()=>{assert.equal(isPassword('short'),false);assert.equal(isPassword('é'.repeat(37)),false);assert.equal(isPassword('Sample!2026'),true);});
 test('bcrypt hash is not plaintext and matches only correct password',async()=>{const hash=await bcrypt.hash('Sample!2026',4);assert.notEqual(hash,'Sample!2026');assert.equal(await bcrypt.compare('Sample!2026',hash),true);assert.equal(await bcrypt.compare('Wrong!2026',hash),false);});
 test('Mongoose schema validates real document shape',()=>{const id=new mongoose.Types.ObjectId();const good=new Medicine({...medicineInput(sample),user:id});assert.equal(good.status,'Pending');assert.equal(good.validateSync(),undefined);assert.ok(new Medicine({...medicineInput(sample),status:'Missed'}).validateSync());assert.ok(new User({name:'D',email:'bad',password:'plain'}).validateSync());});
-test('JWT middleware rejects missing, forged and expired tokens; sets subject for valid token',()=>{process.env.JWT_SECRET='test-only-secret-never-use-in-production';const id=new mongoose.Types.ObjectId().toString();const valid=jwt.sign({},process.env.JWT_SECRET,{subject:id,expiresIn:'1h'});const expired=jwt.sign({},process.env.JWT_SECRET,{subject:id,expiresIn:-1});const forged=jwt.sign({},'wrong-secret',{subject:id});for(const token of ['',expired,forged]){const req={get:()=>token?'Bearer '+token:''};requireAuth(req,{},err=>assert.equal(err.status,401));}const req={get:()=> 'Bearer '+valid};requireAuth(req,{},err=>assert.equal(err,undefined));assert.equal(req.userId,id);});
+test('JWT middleware rejects missing, forged and expired tokens; sets subject for valid token',async()=>{
+  process.env.JWT_SECRET='test-only-secret-never-use-in-production';
+  const mem=installMemoryModels();
+  const user=await mem.addUser({name:'Test User',email:'demo@example.test',password:await bcrypt.hash('Sample!2026',4)});
+  const id=String(user._id),valid=jwt.sign({},process.env.JWT_SECRET,{subject:id,expiresIn:'1h'}),expired=jwt.sign({},process.env.JWT_SECRET,{subject:id,expiresIn:-1}),forged=jwt.sign({},'wrong-secret',{subject:id});
+  for(const token of ['',expired,forged]){const req={get:()=>token?'Bearer '+token:''};await requireAuth(req,{},err=>assert.equal(err.status,401));}
+  const req={get:()=> 'Bearer '+valid};await requireAuth(req,{},err=>assert.equal(err,undefined));assert.equal(req.userId,id);
+});

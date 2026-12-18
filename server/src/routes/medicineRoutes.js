@@ -4,6 +4,7 @@ import * as controller from '../controllers/medicineController.js';
 const router = Router();
 router.use(requireAuth);
 router.route('/').get(controller.list).post(controller.create);
+router.post('/series',controller.createSeries);
 router.route('/:id').get(controller.get).put(controller.update).delete(controller.remove);
 router.patch('/:id/taken', controller.markTaken);
 export default router;
