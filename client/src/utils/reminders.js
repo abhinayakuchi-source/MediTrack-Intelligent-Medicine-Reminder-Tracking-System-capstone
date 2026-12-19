@@ -1,11 +1,11 @@
-// Local calendar date and local 24-hour time. No UTC conversion of a user-entered reminder.
+// India educational demo: use IST calendar dates consistently in browser and scheduler.
 export const DUE_WINDOW_MINUTES = 15;
 const pad = n => String(n).padStart(2, '0');
 export function localDate(date = new Date()) {
-  return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+  return new Date(date.getTime()+330*60000).toISOString().slice(0,10);
 }
 export function localTime(date = new Date()) {
-  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return new Date(date.getTime()+330*60000).toISOString().slice(11,16);
 }
 // Select the saved date instead of silently returning to today's schedule.
 export function dashboardSchedule(savedDate, now = new Date()) {
@@ -20,7 +20,7 @@ export function dashboardSchedule(savedDate, now = new Date()) {
 }
 export function reminderLabel(medicine, now = new Date()) {
   if (medicine.status === 'Taken') return 'Taken';
-  const scheduled = new Date(`${medicine.date}T${medicine.time}:00`);
+  const scheduled = new Date(`${medicine.date}T${medicine.time}:00+05:30`);
   const elapsed = (now.getTime() - scheduled.getTime()) / 60000;
   if (elapsed < 0) return 'Upcoming';
   if (elapsed < DUE_WINDOW_MINUTES) return 'Due Now';

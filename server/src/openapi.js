@@ -20,11 +20,11 @@ const credentials = {
   password: { type: 'string', format: 'password', minLength: 8, description: 'At least 8 characters and at most 72 UTF-8 bytes. Use a unique fictional test password.', example: 'ExampleOnly!1234' }
 };
 
-export default {
+const spec = {
   openapi: '3.0.3',
   info: {
     title: 'MediTrack REST API',
-    version: '1.0.0',
+    version: '2.0.0',
     description: 'She Builds MERN capstone. Educational demo only: use fictional data, not actual health information. Sign in to obtain a JWT; each medicine belongs only to its authenticated owner.'
   },
   servers: [{ url: '/api', description: 'Current local or deployed API' }],
@@ -66,3 +66,30 @@ export default {
     }
   }
 };
+
+const str=(description='')=>({type:'string',description});
+const obj=(properties,required=[])=>({type:'object',properties,required});
+const boolean={type:'boolean'};
+const post=(tag,summary,schema,secure=true,code=200)=>({tags:[tag],summary,...(secure?{security}:{}),...(schema?{requestBody:{required:true,content:json(schema)}}:{}),responses:{[code]:response('Success'),400:error('Invalid request'),...protectedErrors,404:error('Not found'),429:error('Try again later')}});
+const get=(tag,summary)=>({tags:[tag],summary,security,responses:{200:response('Owner-scoped data'),...protectedErrors}});
+const parm={name:'id',in:'path',required:true,schema:{type:'string'}};
+const profile=obj({name:str(),relationship:{type:'string',enum:['Father','Mother','Child','Other']},permissionConfirmed:boolean},['name','relationship']);
+const stock=obj({name:str(),familyMemberId:{type:'string',nullable:true},remaining:{type:'integer',minimum:0},threshold:{type:'integer',minimum:0}},['name','remaining','threshold']);
+Object.assign(spec.components.schemas.MedicineInput.properties,{familyMemberId:{type:'string',nullable:true,description:'null or omitted = Myself for new entries'},emailReminder:boolean});
+Object.assign(spec.components.schemas.Medicine.properties,{familyMemberId:{type:'string',nullable:true},emailReminder:boolean});
+spec.paths['/medicines'].get.parameters.push({name:'month',in:'query',schema:{type:'string',example:'2026-12'}},{name:'member',in:'query',schema:{type:'string',example:'self'}});
+Object.assign(spec.paths,{
+ '/auth/forgot-password':{post:post('Authentication','Request a private reset link',obj({email:{type:'string',format:'email'}},['email']),false,202)},
+ '/auth/reset-password':{post:post('Authentication','Consume a one-time reset token',obj({token:str(),password:{type:'string',format:'password'}},['token','password']),false)},
+ '/family':{get:get('Family','List own family profiles'),post:post('Family','Create a profile with authorization confirmation',profile,true,201)},
+ '/family/{id}':{parameters:[parm],put:post('Family','Edit a profile',profile)},
+ '/family/{id}/archive':{parameters:[parm],patch:post('Family','Archive or restore a profile',obj({archived:boolean},['archived']))},
+ '/medicines/series':{post:post('Medicines','Create recurring entries (up to 90 days)',obj({...spec.components.schemas.MedicineInput.properties,endDate:{type:'string',format:'date'},frequency:{type:'string',enum:['daily','weekly']}},['medicineName','dosage','date','time','endDate','frequency']),true,201)},
+ '/notifications':{get:get('Notifications','List own reminder event history')},
+ '/notifications/refresh':{post:post('Notifications','Generate current in-app reminder events')},
+ '/notifications/{id}/read':{parameters:[parm],patch:post('Notifications','Mark own event read')},
+ '/inventory':{get:get('Inventory','List own sample stock'),post:post('Inventory','Create sample stock item',stock,true,201)},
+ '/inventory/{id}':{parameters:[parm],put:post('Inventory','Update sample stock item',stock),delete:{tags:['Inventory'],summary:'Delete sample stock item',security,responses:{204:response('Deleted'),...itemErrors}}}
+});
+spec.tags.push({name:'Family'},{name:'Notifications'},{name:'Inventory'});
+export default spec;

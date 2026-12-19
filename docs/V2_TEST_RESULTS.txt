@@ -1,0 +1,85 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meditrack-capstone@1.0.0 test
+> npm test --prefix client && npm test --prefix server
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meditrack-client@1.0.0 test
+> node --test src/utils/*.test.js
+
+✔ medicine GET uses fresh data and Bearer authentication (10.290749ms)
+✔ create sends JSON and returns the saved record (3.014965ms)
+✔ HTML response cannot be mistaken for a successful save (1.952857ms)
+✔ server validation failure remains an error (0.927547ms)
+✔ HTTP 204 delete succeeds without JSON (0.716634ms)
+✔ 401 with a token expires the session (1.116925ms)
+✔ parents and children groups match only their family members (1.888577ms)
+✔ legacy records are labelled Myself; CSV cells escape spreadsheet formulas (0.600071ms)
+✔ local date and time formatting (2.615093ms)
+✔ at exact scheduled minute is Due Now (0.480032ms)
+✔ 14 minutes 59 seconds late is Due Now (0.182527ms)
+✔ exactly 15 minutes late is Missed (0.163818ms)
+✔ future day and future time are Upcoming (0.242162ms)
+✔ previous day is Missed; Taken takes priority (0.151284ms)
+✔ sort date then time without mutating input (10.095301ms)
+✔ form validation checks invalid dates and byte limit (1.292918ms)
+✔ after save, dashboard opens the saved day including future and past dates (1.340587ms)
+✔ missing, malformed or impossible saved dates default to today (3.70271ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.62894
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meditrack-server@1.0.0 test
+> node --test tests/*.test.js
+
+✔ HTTP route contract with test-only in-memory model adapter (1811.647286ms)
+✔ month boundaries include December and leap February (2.311221ms)
+✔ recurring dates include ending date without exceeding limit (0.381123ms)
+✔ IST schedule: due, unconfirmed, Taken and 24h cutoff (0.280817ms)
+✔ reset tokens are random, hashed and limited to 15 minutes (2.111704ms)
+✔ v2 HTTP contract: family ownership, monthly filters, recurrence, inventory, notifications, reset and old token invalidation (1989.20624ms)
+✔ calendar dates, leap day and time validation (5.972209ms)
+✔ server whitelists inputs and trims fields (0.33564ms)
+✔ reject missing, broken date/time and excessive notes (0.789747ms)
+✔ bcrypt limit is 72 UTF-8 bytes (0.170796ms)
+✔ bcrypt hash is not plaintext and matches only correct password (11.427846ms)
+✔ Mongoose schema validates real document shape (10.35062ms)
+✔ JWT middleware rejects missing, forged and expired tokens; sets subject for valid token (14.031468ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3000.470646
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meditrack-capstone@1.0.0 build
+> npm run build --prefix client
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> meditrack-client@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+../../MediTrack-Capstone/client/node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "../../MediTrack-Capstone/client/node_modules/react-router/dist/development/index.mjs" was ignored.
+../../MediTrack-Capstone/client/node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "../../MediTrack-Capstone/client/node_modules/react-router/dist/development/dom-export.mjs" was ignored.
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.29 kB
+dist/assets/index-BVzepE14.css   22.17 kB │ gzip:  5.52 kB
+dist/assets/index-BCNnRpD7.js   305.25 kB │ gzip: 94.54 kB
+✓ built in 1.57s
+
+Verification limits: test-only MongoDB model adapter and mocked Brevo response. No live account access or deployment. Headless Chromium executable could not start in the build environment (/usr/lib/chromium/chromium missing); interactive visual/browser smoke test not performed. Swagger JSON endpoint tested; Swagger UI requires the user's installed swagger-ui-express dependency, not present in this build environment. The new Postman collection is provided for local/live manual testing; its full run was not performed here.

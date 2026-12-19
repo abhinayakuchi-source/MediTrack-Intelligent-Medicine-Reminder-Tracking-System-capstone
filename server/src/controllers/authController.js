@@ -5,7 +5,7 @@ import { isEmail, isPassword, httpError } from '../utils/validation.js';
 
 function session(user) {
   return {
-    token: jwt.sign({}, process.env.JWT_SECRET, { subject: user._id.toString(), expiresIn: '2h', algorithm: 'HS256' }),
+    token: jwt.sign({ver: user.authVersion ?? 0}, process.env.JWT_SECRET, { subject: user._id.toString(), expiresIn: '2h', algorithm: 'HS256' }),
     user: { id: user._id.toString(), name: user.name, email: user.email }
   };
 }

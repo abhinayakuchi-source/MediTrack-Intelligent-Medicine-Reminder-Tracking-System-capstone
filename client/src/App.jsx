@@ -4,6 +4,11 @@ import AuthPage from './pages/AuthPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import MedicineForm from './pages/MedicineForm.jsx';
 import Layout from './components/Layout.jsx';
+import RecoveryPage from './pages/RecoveryPage.jsx';
+import FamilyPage from './pages/FamilyPage.jsx';
+import NotificationPage from './pages/NotificationPage.jsx';
+import InventoryPage from './pages/InventoryPage.jsx';
+import './pages/v2.css';
 
 const STORAGE='meditrack-session';
 function readSession() {
@@ -26,12 +31,17 @@ export default function App() {
     return () => window.removeEventListener('meditrack:expired',expire);
   },[]);
   function protectedPage(element) {
-    return session ? <Layout user={session.user} onLogout={logout}>{element}</Layout> : <Navigate to="/login" replace/>;
+    return session ? <Layout user={session.user} token={session.token} onLogout={logout}>{element}</Layout> : <Navigate to="/login" replace/>;
   }
   return <Routes>
     <Route path="/" element={<Navigate to={session?'/dashboard':'/login'} replace/>}/>
     <Route path="/login" element={session?<Navigate to="/dashboard" replace/>:<AuthPage key="login" onSuccess={signIn} notice={notice}/>}/>
     <Route path="/register" element={session?<Navigate to="/dashboard" replace/>:<AuthPage key="register" register onSuccess={signIn}/>}/>
+    <Route path="/forgot-password" element={<RecoveryPage key="forgot"/>}/>
+    <Route path="/reset-password" element={<RecoveryPage key="reset" reset/>}/>
+    <Route path="/family" element={protectedPage(<FamilyPage token={session?.token}/>)}/>
+    <Route path="/notifications" element={protectedPage(<NotificationPage token={session?.token}/>)}/>
+    <Route path="/inventory" element={protectedPage(<InventoryPage token={session?.token}/>)}/>
     <Route path="/dashboard" element={protectedPage(<Dashboard token={session?.token} user={session?.user}/>)}/>
     <Route path="/medicines/new" element={protectedPage(<MedicineForm key="new" token={session?.token}/>)}/>
     <Route path="/medicines/:id/edit" element={protectedPage(<MedicineForm key="edit" token={session?.token} edit/>)}/>

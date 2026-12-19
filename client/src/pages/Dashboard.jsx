@@ -7,6 +7,7 @@ import {
   sortMedicines, DUE_WINDOW_MINUTES, dashboardSchedule
 } from '../utils/reminders.js';
 import './dashboard.css';
+import {matchMember,memberName,exportSchedules} from '../utils/family.js';
 
 const STATUS_DETAILS = [
   ['Upcoming', 'Scheduled for later', 'upcoming'],
@@ -58,6 +59,11 @@ export default function Dashboard({ token, user }) {
   const [day, setDay] = useState(() => dashboardSchedule(location.state?.scheduleDate).day);
   const [mode, setMode] = useState(() => dashboardSchedule(location.state?.scheduleDate).mode);
   const [items, setItems] = useState([]);
+  const [members,setMembers]=useState([]);
+  const [familyError,setFamilyError]=useState('');
+  const [member,setMember]=useState(location.state?.scheduleMember||'all');
+  const [month,setMonth]=useState(()=>localDate().slice(0,7));
+  useEffect(()=>{const controller=new AbortController();request('/family',{token,signal:controller.signal}).then(data=>{if(!controller.signal.aborted)setMembers(data);}).catch(err=>{if(!controller.signal.aborted)setFamilyError(err.message);});return()=>controller.abort();},[token,location.key]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState(location.state?.notice || '');
@@ -74,7 +80,7 @@ export default function Dashboard({ token, user }) {
   }, []);
 
   const today = localDate(now);
-  const selected = mode === 'all' ? '' : mode === 'today' ? today : day;
+  const selected=mode==='all'?'':mode==='today'?'date='+today:mode==='date'?'date='+day:'month='+(mode==='month'?today.slice(0,7):month);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -82,7 +88,7 @@ export default function Dashboard({ token, user }) {
     setItems([]);
     (async () => {
       try {
-        const result = await request('/medicines' + (selected ? '?date=' + encodeURIComponent(selected) : ''), {
+        const result = await request('/medicines' + (selected ? '?' + selected : ''), {
           token, signal: controller.signal
         });
         if (!Array.isArray(result)) throw new Error('Invalid medicine list received from the server.');
@@ -98,17 +104,22 @@ export default function Dashboard({ token, user }) {
 
   // Derive summary metrics from the selected schedule, not only filtered rows.
   const labeled = useMemo(
-    () => sortMedicines(items).map(m => ({ ...m, label: reminderLabel(m, now) })),
-    [items, now]
+    () => sortMedicines(items).filter(m=>matchMember(m.familyMemberId,member,members)).map(m => ({ ...m, label: reminderLabel(m, now) })),
+    [items, now, member, members]
   );
   const counts = labeled.reduce((a, m) => ({ ...a, [m.label]: (a[m.label] || 0) + 1 }), {});
   const visible = labeled.filter(m =>
     (filter === 'All' || m.label === filter) &&
-    [m.medicineName, m.dosage, m.notes].some(s => String(s ?? '').toLowerCase().includes(search.trim().toLowerCase()))
+    [m.medicineName, m.dosage, m.notes,memberName(m.familyMemberId,members)].some(s => String(s ?? '').toLowerCase().includes(search.trim().toLowerCase()))
   );
   const completion = labeled.length ? Math.round((counts.Taken || 0) * 100 / labeled.length) : 0;
   const ready = !loading && (!error || items.length > 0);
-  const range = mode === 'today' ? 'Today' : mode === 'all' ? 'All dates' : displayDate(day);
+  const dateRange=mode==='today'?'Today':mode==='all'?'All dates':mode==='date'?displayDate(day):new Date((mode==='month'?today.slice(0,7):month)+'-01T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long'});
+  const memberRange=member==='all'?'All family':member==='parents'?'My parents':member==='kids'?'My kids':member==='self'?'Myself':memberName(member,members);
+  const range=dateRange+' · '+memberRange;
+  const breakdown=[{_id:null,name:'Myself'},...members].map(m=>{
+    const group=labeled.filter(x=>(x.familyMemberId||null)===m._id);return {...m,total:group.length,done:group.filter(x=>x.status==='Taken').length};
+  }).filter(m=>m.total>0);
 
   async function action(id, kind) {
     setBusy(id);
@@ -137,7 +148,7 @@ export default function Dashboard({ token, user }) {
       <header className="dashboard-heading">
         <div>
           <div className="dashboard-date">{displayDate(today)}</div>
-          <h1>Medicine dashboard</h1>
+          <h1>Family medicine dashboard</h1>
           <p className="muted">Welcome, {user.name.split(' ')[0]}.</p>
         </div>
         <Link to="/medicines/new" className="primary dashboard-add">＋ Add medicine</Link>
@@ -145,7 +156,7 @@ export default function Dashboard({ token, user }) {
 
       <div className="schedule-tools dashboard-tools">
         <div className="segments" aria-label="Schedule range">
-          {[['today', 'Today'], ['date', 'Choose date'], ['all', 'All dates']].map(([value, label]) =>
+          {[['today', 'Today'], ['date', 'Choose date'], ['month','This month'], ['choose-month','Choose month'], ['all','All dates']].map(([value, label]) =>
             <button key={value} className={mode === value ? 'selected' : ''} aria-pressed={mode === value}
               onClick={() => { setMode(value); setFilter('All'); }}>{label}</button>
           )}
@@ -153,9 +164,15 @@ export default function Dashboard({ token, user }) {
         {mode === 'date' &&
           <input className="date-filter" aria-label="Select schedule date" type="date" value={day}
             onChange={e => { if (e.target.value) setDay(e.target.value); }} />}
-        <div className="clock"><span className="live-dot" />{displayTime(localTime(now))} · Local time</div>
+                {mode==='choose-month'&&<input className="date-filter" type="month" aria-label="Choose month" value={month} onChange={e=>e.target.value&&setMonth(e.target.value)}/>}
+        <div className="v2-family-filter"><label htmlFor="member-filter">Family</label><select id="member-filter" value={member} onChange={e=>{setMember(e.target.value);setFilter('All');}}>
+          <option value="all">All family members</option><option value="self">Myself</option><option value="parents">My parents (both)</option><option value="kids">My kids (all)</option>
+          {members.map(m=><option key={m._id} value={m._id}>{m.name} ({m.relationship}{m.archived?', archived':''})</option>)}
+        </select><Link to="/family" className="small-button">Manage family</Link></div>
+        <div className="clock"><span className="live-dot" />{displayTime(localTime(now))} · IST</div>
       </div>
 
+      {familyError&&<div className="error-box" role="alert">Family profiles could not load: {familyError}</div>}
       <ScheduleSummary counts={counts} total={labeled.length} ready={ready} completion={completion} range={range} />
 
       <section className="dashboard-metrics" aria-label="Reminder status summary">
@@ -188,7 +205,7 @@ export default function Dashboard({ token, user }) {
       <section className="panel schedule-panel">
         <div className="panel-header">
           <div>
-            <h2>{mode === 'all' ? 'All medicines' : mode === 'today' ? "Today's medicines" : displayDate(day)}</h2>
+            <h2>{dateRange+' medicines'}</h2>
             <p className="muted">{loading ? 'Loading schedule…' : visible.length + ' of ' + labeled.length + ' entries'}</p>
           </div>
           <div className="filters">
@@ -199,6 +216,7 @@ export default function Dashboard({ token, user }) {
             </select>
             <button type="button" className="small-button" disabled={loading || !!busy}
               onClick={() => setRefresh(v => v + 1)}>Refresh</button>
+            <button className="small-button" disabled={!ready||!labeled.length} onClick={()=>exportSchedules(labeled,members)}>Download CSV</button>
           </div>
         </div>
 
@@ -208,7 +226,7 @@ export default function Dashboard({ token, user }) {
               <strong>{error ? 'Schedule unavailable' : items.length ? 'No matching medicines' : 'No medicines scheduled'}</strong>
               <p>{items.length ? 'Try changing your search or filter.' : error ? 'Retry loading your schedule.' : 'Add a fictional entry to get started.'}</p>
               {!error && (items.length
-                ? <button className="secondary" onClick={() => { setFilter('All'); setSearch(''); }}>Clear filters</button>
+                ? <button className="secondary" onClick={() => { setFilter('All'); setSearch('');setMember('all'); }}>Clear filters</button>
                 : <Link className="secondary" to="/medicines/new">Add medicine</Link>)}
             </div>
             : <div className="table-scroll">
@@ -217,8 +235,8 @@ export default function Dashboard({ token, user }) {
                 <tbody>
                   {visible.map(m => (
                     <tr key={m._id}>
-                      <td><strong className="schedule-time">{displayTime(m.time)}</strong>{mode === 'all' && <small>{m.date}</small>}</td>
-                      <td><div className="medicine-name">{m.medicineName}</div><small>{m.dosage}{m.notes ? ' · ' + m.notes : ''}</small></td>
+                      <td><strong className="schedule-time">{displayTime(m.time)}</strong>{['all','month','choose-month'].includes(mode) && <small>{m.date}</small>}</td>
+                      <td><div className="medicine-name">{m.medicineName}</div><small>{memberName(m.familyMemberId,members)} · {m.dosage}{m.notes ? ' · ' + m.notes : ''}</small></td>
                       <td><StatusBadge status={m.label} /></td>
                       <td><div className="actions">
                         {m.status !== 'Taken' && <button className="small-button take" disabled={!!busy} onClick={() => action(m._id, 'taken')}>{busy === m._id && !confirm ? 'Saving…' : 'Mark taken'}</button>}
@@ -233,6 +251,9 @@ export default function Dashboard({ token, user }) {
         <div className="panel-footer">Due Now = scheduled time reached, within {DUE_WINDOW_MINUTES} minutes. Labels refresh automatically while this dashboard is open.</div>
       </section>
 
+      <section className="panel v2-analytics"><h2>Family completion analytics</h2><p className="muted">Selected period and family scope · recorded Taken status only</p>
+      {!ready?<p>Schedule data unavailable.</p>:breakdown.length===0?<p className="muted">No entries in the selected scope.</p>:<div className="v2-bars">{breakdown.map(m=>{const pct=Math.round(m.done*100/m.total);return <div key={m._id||'self'}><div className="v2-bar-label"><strong>{m.name}</strong><span>{m.done}/{m.total} · {pct}%</span></div><div role="progressbar" aria-label={m.name+' completion'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="v2-bar"><span style={{width:pct+'%'}}/></div></div>;})}</div>}
+      </section>
       {confirm && <div className="modal-backdrop" onClick={() => !busy && setConfirm(null)}>
         <section role="dialog" aria-modal="true" aria-labelledby="delete-title" className="modal" onClick={e => e.stopPropagation()}>
           <h2 id="delete-title">Delete {confirm.medicineName}?</h2>

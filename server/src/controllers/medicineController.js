@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 import Medicine from '../models/Medicine.js';
+import {validateFamilyId} from '../utils/family.js';
+import {monthBounds,repeatDates} from '../utils/schedule.js';
 import { httpError, isDateOnly, medicineInput } from '../utils/validation.js';
 
 // Never accept user IDs, status, or update operators from the client.
@@ -14,7 +16,7 @@ function found(doc) {
 function publicMedicine(doc) {
   return {
     _id: doc._id.toString(), medicineName: doc.medicineName, dosage: doc.dosage,
-    date: doc.date.toISOString().slice(0, 10), time: doc.time, notes: doc.notes, status: doc.status
+    date: doc.date.toISOString().slice(0, 10), time: doc.time, notes: doc.notes, status: doc.status, familyMemberId:doc.familyMemberId?String(doc.familyMemberId):null,emailReminder:Boolean(doc.emailReminder)
   };
 }
 export async function list(req, res) {
@@ -23,18 +25,40 @@ export async function list(req, res) {
     if (!isDateOnly(req.query.date)) throw httpError(400, 'Invalid date filter.');
     filter.date = new Date(req.query.date + 'T00:00:00.000Z');
   }
+  if(req.query.month!==undefined) {
+    if(req.query.date!==undefined)throw httpError(400,'Choose a date or a month, not both.');
+    filter.date=monthBounds(req.query.month);
+  }
+  if(req.query.member!==undefined)filter.familyMemberId=await validateFamilyId(req.query.member,req.userId,{allowArchived:true});
   const docs = await Medicine.find(filter).sort({ date: 1, time: 1, _id: 1 });
   res.json(docs.map(publicMedicine));
 }
+async function input(req,existing) {
+  const data=medicineInput(req.body);
+  // Old clients may omit the new fields. Preserve them on edits.
+  if(req.body.familyMemberId!==undefined)data.familyMemberId=await validateFamilyId(req.body.familyMemberId,req.userId,{allowArchived:!!existing && String(existing.familyMemberId)===req.body.familyMemberId});
+  if(req.body.emailReminder!==undefined) {
+    if(typeof req.body.emailReminder!=='boolean')throw httpError(400,'Invalid reminder setting.');
+    data.emailReminder=req.body.emailReminder;
+  }
+  return data;
+}
 export async function create(req, res) {
-  const doc = await Medicine.create({ ...medicineInput(req.body), user: req.userId, status: 'Pending' });
+  const doc = await Medicine.create({ ...await input(req), user: req.userId, status: 'Pending' });
   res.status(201).json(publicMedicine(doc));
+}
+export async function createSeries(req,res) {
+  const data=await input(req);
+  const dates=repeatDates(req.body.date,req.body.endDate,req.body.frequency);
+  const docs=await Medicine.insertMany(dates.map(date=>({...data,date,user:req.userId,status:'Pending'})));
+  res.status(201).json({created:docs.length,first:publicMedicine(docs[0])});
 }
 export async function get(req, res) {
   res.json(publicMedicine(found(await Medicine.findOne(owned(req)))));
 }
 export async function update(req, res) {
-  const doc = await Medicine.findOneAndUpdate(owned(req), { $set: medicineInput(req.body) }, { new: true, runValidators: true });
+  const existing=found(await Medicine.findOne(owned(req)));
+  const doc = await Medicine.findOneAndUpdate(owned(req), { $set: await input(req,existing) }, { new: true, runValidators: true });
   res.json(publicMedicine(found(doc)));
 }
 export async function markTaken(req, res) {

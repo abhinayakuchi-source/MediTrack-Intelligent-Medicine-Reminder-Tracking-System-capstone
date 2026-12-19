@@ -1,6 +1,10 @@
 import { Router } from 'express';
 import { register, login } from '../controllers/authController.js';
+import {forgot,reset,recoveryLimiter} from '../controllers/recoveryController.js';
 const router = Router();
+const limiter=recoveryLimiter();
 router.post('/register', register);
 router.post('/login', login);
+router.post('/forgot-password',limiter,forgot);
+router.post('/reset-password',limiter,reset);
 export default router;
