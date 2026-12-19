@@ -18,6 +18,7 @@ try {
     server.close(async () => { await mongoose.disconnect(); process.exit(0); });
   });
 } catch (err) {
+  console.error('MongoDB diagnostic:', err.name, err.code, err.codeName);
   console.error('Startup failed. Verify MongoDB URI, access, and JWT_SECRET.', err.name === 'Error' && /JWT_SECRET|MONGO_URI/.test(err.message) ? err.message : err.name);
   await mongoose.disconnect();
   process.exitCode = 1;
