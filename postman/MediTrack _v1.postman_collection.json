@@ -1,43 +1,12 @@
 {
   "info": {
-    "name": "MediTrack \u2014 She Builds Capstone",
+    "_postman_id": "a73f210e-1533-4329-82dd-516e051c1374",
+    "name": "MediTrack — She Builds Capstone",
     "description": "Run in sequence. Creates two unique fictional accounts and deletes the generated medicine entries. Accounts remain for inspection; use a sample/test database. Variables store temporary tokens locally. Do not export token values or use real patient data.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56743239",
+    "_collection_link": "https://go.postman.co/collection/56743239-a73f210e-1533-4329-82dd-516e051c1374?source=collection_link"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://localhost:5000/api"
-    },
-    {
-      "key": "password",
-      "value": "PostmanDemo!2026"
-    },
-    {
-      "key": "emailA",
-      "value": ""
-    },
-    {
-      "key": "emailB",
-      "value": ""
-    },
-    {
-      "key": "tokenA",
-      "value": ""
-    },
-    {
-      "key": "tokenB",
-      "value": ""
-    },
-    {
-      "key": "medicineId",
-      "value": ""
-    },
-    {
-      "key": "otherId",
-      "value": ""
-    }
-  ],
   "item": [
     {
       "name": "01 Health",
@@ -45,17 +14,29 @@
         {
           "listen": "test",
           "script": {
+            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
-            ],
-            "type": "text/javascript"
+            ]
           }
         }
       ],
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/health"
+        "url": {
+          "raw": "https://meditrack-mern-capstone.onrender.com/api/health",
+          "protocol": "https",
+          "host": [
+            "meditrack-mern-capstone",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
       },
       "response": []
     },
@@ -65,18 +46,23 @@
         {
           "listen": "prerequest",
           "script": {
+            "type": "text/javascript",
             "exec": [
               "const suffix = Date.now() + '-' + Math.random().toString(36).slice(2,8);",
               "pm.collectionVariables.set('emailA', 'a-'+suffix+'@example.test');",
               "pm.collectionVariables.set('emailB', 'b-'+suffix+'@example.test');",
-              "['tokenA','tokenB','medicineId','otherId'].forEach(k=>pm.collectionVariables.unset(k));"
-            ],
-            "type": "text/javascript"
+              "['tokenA','tokenB','medicineId','otherId'].forEach(k=>pm.collectionVariables.unset(k));",
+              "pm.collectionVariables.set(",
+              "    \"emailA\",",
+              "    \"meditrack.a.\" + Date.now() + \"@example.com\"",
+              ");"
+            ]
           }
         },
         {
           "listen": "test",
           "script": {
+            "type": "text/javascript",
             "exec": [
               "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
               "pm.test('Response contract and variable capture', () => {",
@@ -84,11 +70,13 @@
               "  pm.expect(data.user).not.to.have.property('password');",
               "  pm.collectionVariables.set('tokenA',data.token);",
               "});"
-            ],
-            "type": "text/javascript"
+            ]
           }
         }
       ],
+      "protocolProfileBehavior": {
+        "protocolVersion": "http1"
+      },
       "request": {
         "method": "POST",
         "header": [
@@ -97,7 +85,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/register",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"Sample A\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{password}}\"\n}",
@@ -106,6 +93,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
         }
       },
       "response": []
@@ -134,7 +131,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/register",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"Sample B\",\n  \"email\": \"{{emailB}}\",\n  \"password\": \"{{password}}\"\n}",
@@ -143,6 +139,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
         }
       },
       "response": []
@@ -168,7 +174,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/register",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"Sample A\",\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{password}}\"\n}",
@@ -177,6 +182,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
         }
       },
       "response": []
@@ -202,7 +217,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/register",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"A\",\n  \"email\": \"bad\",\n  \"password\": \"123\"\n}",
@@ -211,6 +225,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "register"
+          ]
         }
       },
       "response": []
@@ -239,7 +263,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/login",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"{{password}}\"\n}",
@@ -248,6 +271,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
         }
       },
       "response": []
@@ -273,7 +306,6 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/auth/login",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"{{emailA}}\",\n  \"password\": \"WrongOnly!2026\"\n}",
@@ -282,6 +314,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
         }
       },
       "response": []
@@ -302,7 +344,15 @@
       "request": {
         "method": "GET",
         "header": [],
-        "url": "{{baseUrl}}/medicines"
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
+        }
       },
       "response": []
     },
@@ -331,7 +381,6 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"medicineName\": \"Sample Postman A\",\n  \"dosage\": \"1 demo unit\",\n  \"date\": \"2026-12-16\",\n  \"time\": \"25:00\",\n  \"notes\": \"Fictional API test\"\n}",
@@ -340,6 +389,15 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
         }
       },
       "response": []
@@ -374,7 +432,6 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"medicineName\": \"Sample Postman A\",\n  \"dosage\": \"1 demo unit\",\n  \"date\": \"2026-12-16\",\n  \"time\": \"10:05\",\n  \"notes\": \"Fictional API test\",\n  \"status\": \"Taken\"\n}",
@@ -383,6 +440,15 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
         }
       },
       "response": []
@@ -415,7 +481,6 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"medicineName\": \"Sample Postman B\",\n  \"dosage\": \"1 demo unit\",\n  \"date\": \"2026-12-16\",\n  \"time\": \"09:00\",\n  \"notes\": \"Fictional API test\"\n}",
@@ -424,6 +489,15 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
         }
       },
       "response": []
@@ -453,7 +527,21 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines?date=2026-12-16"
+        "url": {
+          "raw": "{{baseUrl}}/medicines?date=2026-12-16",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-12-16"
+            }
+          ]
+        }
       },
       "response": []
     },
@@ -481,7 +569,15 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines"
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
+        }
       },
       "response": []
     },
@@ -509,7 +605,15 @@
             "value": "Bearer {{tokenB}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines"
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
+        }
       },
       "response": []
     },
@@ -534,7 +638,16 @@
             "value": "Bearer {{tokenB}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -563,7 +676,6 @@
             "value": "Bearer {{tokenB}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"medicineName\": \"Sample Postman A\",\n  \"dosage\": \"1 demo unit\",\n  \"date\": \"2026-12-16\",\n  \"time\": \"10:05\",\n  \"notes\": \"Fictional API test\"\n}",
@@ -572,6 +684,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
         }
       },
       "response": []
@@ -597,7 +719,17 @@
             "value": "Bearer {{tokenB}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}/taken"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}/taken",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}",
+            "taken"
+          ]
+        }
       },
       "response": []
     },
@@ -622,7 +754,16 @@
             "value": "Bearer {{tokenB}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -647,7 +788,16 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/not-an-id"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/not-an-id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "not-an-id"
+          ]
+        }
       },
       "response": []
     },
@@ -675,7 +825,16 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -708,7 +867,6 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"medicineName\": \"Sample Postman A\",\n  \"dosage\": \"1 demo unit\",\n  \"date\": \"2026-12-16\",\n  \"time\": \"10:05\",\n  \"notes\": \"Updated sample\",\n  \"status\": \"Taken\"\n}",
@@ -717,6 +875,16 @@
               "language": "json"
             }
           }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
         }
       },
       "response": []
@@ -745,7 +913,17 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}/taken"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}/taken",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}",
+            "taken"
+          ]
+        }
       },
       "response": []
     },
@@ -773,7 +951,17 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}/taken"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}/taken",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}",
+            "taken"
+          ]
+        }
       },
       "response": []
     },
@@ -798,7 +986,16 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -823,7 +1020,16 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{medicineId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{medicineId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{medicineId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -848,7 +1054,16 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines/{{otherId}}"
+        "url": {
+          "raw": "{{baseUrl}}/medicines/{{otherId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines",
+            "{{otherId}}"
+          ]
+        }
       },
       "response": []
     },
@@ -876,9 +1091,51 @@
             "value": "Bearer {{tokenA}}"
           }
         ],
-        "url": "{{baseUrl}}/medicines"
+        "url": {
+          "raw": "{{baseUrl}}/medicines",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "medicines"
+          ]
+        }
       },
       "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "password",
+      "value": "PostmanDemo!2026"
+    },
+    {
+      "key": "emailA",
+      "value": ""
+    },
+    {
+      "key": "emailB",
+      "value": ""
+    },
+    {
+      "key": "tokenA",
+      "value": ""
+    },
+    {
+      "key": "tokenB",
+      "value": ""
+    },
+    {
+      "key": "medicineId",
+      "value": ""
+    },
+    {
+      "key": "otherId",
+      "value": ""
     }
   ]
 }
