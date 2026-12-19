@@ -1,432 +1,197 @@
-# 💊 MediTrack – Intelligent Medicine Reminder & Tracking System
 
-**MERN Stack Capstone Project | She Builds – Team Everest**
+# MediTrack V2 – Intelligent Medicine Reminder & Tracking System
 
-MediTrack is a full-stack medicine reminder and family schedule tracking web application developed using the MERN stack. It provides a centralized platform for organizing fictional medicine schedules, managing family profiles, monitoring reminder statuses, tracking completion progress and managing stock information.
+**MERN Stack Final Capstone | She Builds – Team Everest**
 
-The application integrates a responsive React frontend, RESTful APIs using Node.js and Express.js, MongoDB Atlas, JWT-based authentication and a time-based reminder classification algorithm.
+Developed by **Abhinaya Kuchi** | Individual academic project | December 2026
 
-**Developed by:** Abhinaya Kuchi  
-**Project Type:** Individual Academic Capstone Project  
-**Program:** She Builds – Team Everest  
-**Domain:** Full-Stack Web Development  
-**Version:** MediTrack V2  
-**Deployment:** Render
+MediTrack is a full-stack web application for organizing fictional medicine schedules, tracking recorded completion, managing authorized family profiles, and reviewing sample stock. It demonstrates secure REST API development, persistent MongoDB storage, interactive React interfaces, API testing, and cloud deployment.
 
----
+> Educational prototype. Use fictional sample data only. MediTrack is not a medical device, prescription system, or substitute for professional medical advice. Reminder labels do not provide treatment or dosage instructions.
 
-## 📌 Table of Contents
-
-1. Project Overview
-2. Problem Statement
-3. Project Objectives
-4. Key Features
-5. Project Speciality
-6. Technology Stack
-7. Functional and Non-Functional Requirements
-8. System Architecture
-9. Database Design
-10. Reminder Classification Algorithm
-11. REST API Documentation
-12. Project Structure
-13. Installation and Setup
-14. Deployment
-15. Testing and Validation
-16. Security Considerations
-17. Application Screenshots
-18. AI Usage
-19. Future Enhancements
-20. Limitations and Disclaimer
-21. Conclusion
-22. Author
-
----
-
-## 🚀 Project Overview
-
-MediTrack is designed to demonstrate an organized and user-friendly approach to personal and family medicine schedule management.
-
-The application enables authenticated users to create fictional medicine schedules, manage multiple family profiles, monitor reminder statuses, view monthly records and track schedule completion through an interactive dashboard.
-
-MediTrack V2 extends the original personal reminder system with family-oriented schedule management, recurring entries, notifications, stock tracking and completion analytics.
-
-### Project Links
+## 1. Project Links
 
 | Resource | Link |
 |---|---|
-| Live Application | [Open MediTrack](https://meditrack-mern-capstone.onrender.com/login) |
-| GitHub Repository | [View Source Code](https://github.com/abhinayakuchi-source/MediTrack-Intelligent-Medicine-Reminder-Tracking-System-capstone) |
-| Backend Health Check | [API Health](https://meditrack-mern-capstone.onrender.com/api/health) |
-| Swagger Documentation | [Swagger UI](https://meditrack-mern-capstone.onrender.com/api-docs/) |
-| OpenAPI Specification | [OpenAPI JSON](https://meditrack-mern-capstone.onrender.com/api/openapi.json) |
-| API Base URL | `https://meditrack-mern-capstone.onrender.com/api` |
+| Live Application | [MediTrack](https://meditrack-mern-capstone.onrender.com/login) |
+| Source Code | [GitHub Repository](https://github.com/abhinayakuchi-source/MediTrack-Intelligent-Medicine-Reminder-Tracking-System-capstone) |
+| API Health Check | [GET /api/health](https://meditrack-mern-capstone.onrender.com/api/health) |
+| API Documentation | [Swagger UI](https://meditrack-mern-capstone.onrender.com/api-docs/) |
+| API Specification | [OpenAPI JSON](https://meditrack-mern-capstone.onrender.com/api/openapi.json) |
 
-**Deployment Platform:** Render  
-**Database Hosting:** MongoDB Atlas  
-**Deployment Status:** Successful deployment reported on 19 December 2026.
+**Deployment:** Render Web Service with MongoDB Atlas. Successful deployment and completed API tests were recorded on 19 December 2026. These are documented results, not continuous uptime guarantees.
 
----
+## 2. Problem Identification
 
-## 🎯 Problem Statement
+### Real-world problem
 
-Managing multiple medicine schedules manually can create difficulties in organizing scheduled entries, distinguishing pending and completed records and tracking progress across different family members.
+Managing multiple planned medicine schedules through manual notes, memory, or separate alarms can make it difficult to review upcoming entries, record completion and organize schedules across family members.
 
-Traditional methods such as handwritten notes, calendars and general-purpose alarms may not provide centralized tracking, structured family profiles or historical completion information.
+### Target users
 
-MediTrack addresses this organizational challenge by combining personal and family schedule management, reminder classification, progress monitoring and stock tracking within a single authenticated application.
+- Individuals organizing their own sample schedules.
+- Authorized family caregivers managing fictional household profiles.
+- Students and evaluators learning full-stack application development.
 
-### Target Users
+### Existing system and identified gap
 
-- Individuals organizing personal schedules.
-- Parents managing fictional child profiles.
-- Family members coordinating fictional parent schedules.
-- Students exploring full-stack application development.
+| Existing approach | Limitation | MediTrack solution |
+|---|---|---|
+| Paper notes or diaries | Manual tracking and updates | Central digital schedule |
+| Separate phone alarms | Limited completion history | Recorded Taken status |
+| Spreadsheets | Manual time and status calculations | Automatic dashboard labels |
+| Separate family records | Difficult consolidated review | Profile-specific filtering |
+| Manual inventory notes | Refill counts can be overlooked | Manual stock and threshold indicators |
 
----
+### Problem statement
 
-## 🎯 Project Objectives
+Develop a user-specific web application to create, view, edit, delete and track fictional medicine schedules, classify their reminder states, and maintain persistent records without exposing another account's data.
 
-- Develop an end-to-end MERN stack application.
-- Implement registration and JWT-based authentication.
-- Build secure RESTful APIs.
-- Implement user-specific CRUD operations.
-- Integrate MongoDB Atlas for persistent storage.
-- Support multiple family profiles.
-- Provide date-based and monthly schedule filtering.
-- Implement recurring schedule management.
-- Develop time-based reminder classification.
-- Display notification and completion information.
-- Implement stock and refill tracking.
-- Validate application functionality using Postman.
-- Document APIs using Swagger and OpenAPI.
-- Deploy the application using Render.
-- Maintain professional technical documentation using GitHub.
+## 3. Proposed Solution and Objectives
 
----
+MediTrack uses the MERN stack to provide an authenticated workspace with a schedule dashboard, CRUD operations, time-based classification and account-level data isolation. V2 extends the original application with family profiles, recurrence, in-app notifications and manual inventory.
 
-## ✨ Key Features
+Objectives:
+- Implement end-to-end MERN development and REST APIs.
+- Provide registration, login, logout, JWT authorization and password hashing.
+- Validate user input and persist data with MongoDB.
+- Display chronological schedules, reminder labels and completion progress.
+- Support personal and family schedule organization.
+- Document API contracts, execute positive and negative tests, and deploy through GitHub and Render.
 
-| Feature | Description |
+## 4. Features and Functional Requirements
+
+| ID | Feature | Description |
+|---|---|---|
+| FR01 | Authentication | Registration, login, logout and protected routes |
+| FR02 | Medicine management | Add, view, edit and delete owned entries |
+| FR03 | Completion tracking | Mark an entry Taken; preserve status when editing |
+| FR04 | Dashboard | Progress, Upcoming, Due Now, Missed and Taken counts |
+| FR05 | Filtering | Today, selected date, selected month, all dates and family profile |
+| FR06 | Family management | Create, edit, archive or restore authorized fictional profiles |
+| FR07 | Recurring schedule | Create daily or weekly occurrences for a range of up to 90 days |
+| FR08 | Notifications | Refresh, list and mark in-app events read |
+| FR09 | Refill and stock | Manually record quantities and low-stock thresholds |
+| FR10 | Account recovery | Forgot/reset-password API; email delivery requires configuration |
+
+## 5. Non-Functional Requirements
+
+| Requirement | Implementation / design goal |
 |---|---|
-| User Registration | Create an individual user account. |
-| Authentication | JWT-based login with hashed passwords. |
-| Protected Dashboard | Restrict schedule management to authenticated users. |
-| Medicine Management | Add, view, edit and delete scheduled entries. |
-| Mark as Taken | Record completion of a selected entry. |
-| Family Profiles | Organize separate schedules for family members. |
-| Parent Management | Organize mother and father profiles separately. |
-| Child Profiles | Maintain individual fictional child schedules. |
-| Monthly Filtering | View entries for the current or selected month. |
-| Date Filtering | View today's entries, selected dates or all dates. |
-| Member Filtering | Select an individual family member's schedule. |
-| Recurring Schedules | Create repeated fictional reminder entries. |
-| Reminder Classification | Display Upcoming, Due Now, Missed and Taken statuses. |
-| Notifications | View generated in-app reminder events. |
-| Stock Management | Maintain manually entered sample inventory counts. |
-| Low-Stock Tracking | Identify stock entries that meet their configured thresholds. |
-| Completion Analytics | Review recorded schedule completion progress. |
-| CSV Export | Export supported schedule information. |
-| Responsive Interface | Provide a structured interface for desktop and smaller screens. |
-| Persistent Storage | Save application information in MongoDB Atlas. |
+| Security | bcrypt password hashes, JWT verification, owner-scoped queries, environment secrets |
+| Usability | Clear navigation, labeled forms, responsive layout, color-coded statuses |
+| Reliability | Server validation, persistent records, structured error handling |
+| Maintainability | Modular client/server architecture, reusable utilities, Git, documented APIs |
+| Performance | Indexed database queries and optimized Vite production build |
+| Accessibility | Readable labels, clear status text and keyboard-friendly forms; further audits planned |
 
----
+## 6. Technology Stack
 
-## 🌟 Project Speciality
-
-MediTrack V2 focuses on combining several organizational features within one application.
-
-### Family-Centric Management
-
-Users can organize individual schedules for themselves, parents and children through separate family profiles.
-
-### Intelligent Reminder Classification
-
-The application evaluates scheduled dates, times and recorded completion status to display meaningful reminder categories.
-
-### Flexible Schedule Organization
-
-Users can filter entries by date, month and family member.
-
-### Completion Analytics
-
-The dashboard calculates completion percentages and displays recorded reminder statistics.
-
-### Inventory Awareness
-
-Users can maintain sample stock quantities and configure low-stock thresholds.
-
-### Integrated Full-Stack Solution
-
-The project demonstrates authentication, database management, REST APIs, reminder algorithms, frontend development, testing and cloud deployment within a single system.
-
-These features represent the project's design focus rather than a claim that no other application provides similar functionality.
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-
-| Technology | Purpose |
+| Layer | Technologies |
 |---|---|
-| React.js | Component-based user interface development |
-| JavaScript | Application logic and interactions |
-| JSX | React component structure |
-| HTML5 | Web page structure |
-| CSS3 | Styling and responsive layouts |
-| React Router | Client-side navigation |
-| Vite | Development server and production build |
+| Frontend | React, JavaScript, JSX, CSS, React Router, Vite |
+| Backend | Node.js, Express.js, REST API, Fetch API |
+| Database | MongoDB Atlas, Mongoose ODM |
+| Security and configuration | JWT, bcrypt, dotenv, CORS |
+| Testing | Postman, Node.js test runner |
+| API documentation | Swagger UI, OpenAPI 3 |
+| Development and version control | VS Code, npm, Git, GitHub |
+| Deployment | Render Web Service |
+| Optional email integration | Brevo HTTPS API; not verified in hosted evidence |
 
-### Backend and Database
-
-| Technology | Purpose |
-|---|---|
-| Node.js | JavaScript runtime |
-| Express.js | REST API development |
-| MongoDB | Document-oriented database |
-| MongoDB Atlas | Cloud database hosting |
-| Mongoose | Schemas, validation and database queries |
-| JWT | Token-based authentication |
-| bcrypt | Password hashing |
-| dotenv | Environment variable management |
-| CORS | Cross-origin request configuration |
-
-### Development and Deployment Tools
-
-| Tool | Purpose |
-|---|---|
-| Visual Studio Code | Development environment |
-| Git | Version control |
-| GitHub | Source code management |
-| Postman | API testing |
-| Swagger UI | Interactive API documentation |
-| OpenAPI | API specification |
-| Node.js Test Runner | Automated testing |
-| Render | Cloud application deployment |
-
----
-
-## 📋 Functional Requirements
-
-- Register and authenticate users.
-- Create and manage medicine schedules.
-- Create and manage family profiles.
-- Filter schedules by date, month and family member.
-- Record completion status.
-- Create recurring schedule entries.
-- Classify reminders according to scheduled time.
-- Display notifications.
-- Manage sample inventory quantities.
-- Display completion analytics.
-- Restrict access to user-owned information.
-
-### Non-Functional Requirements
-
-- Usable and responsive interface.
-- Maintainable application structure.
-- Secure password storage.
-- Protected API endpoints.
-- Input validation and appropriate error handling.
-- Persistent database storage.
-- Reliable execution of supported API operations.
-- Separation of source code and sensitive configuration.
-
----
-
-## 🏗️ System Architecture
-
-MediTrack follows a client-server architecture.
+## 7. System Architecture
 
 ```mermaid
-flowchart TD
-    A[User Browser] --> B[React Frontend]
-    B --> C[Express REST API]
-    C --> D[Authentication Middleware]
-    D --> E[Controllers and Business Logic]
-    E --> F[Mongoose Models]
-    F --> G[(MongoDB Atlas)]
-    E --> H[Reminder and Notification Logic]
-    G --> E
-    E --> C
-    C --> B
-    B --> I[Family Dashboard and Analytics]
+flowchart LR
+    U[User browser] --> R[React and Vite UI]
+    R -->|HTTPS JSON and Bearer JWT| E[Express REST API]
+    E --> A[Authentication and validation]
+    A --> C[Controllers and routes]
+    C --> M[Mongoose models]
+    M <-->|Read and write| D[(MongoDB Atlas)]
+    C -->|JSON response| R
 ```
 
-### Application Workflow
+Render serves the compiled React frontend and Express API under one origin. In development, the Vite proxy forwards relative API requests to the local Express server.
 
-1. The user interacts with the React frontend.
-2. The frontend sends HTTP requests to the Express API.
-3. Authentication middleware verifies protected requests.
-4. Controllers validate input and process operations.
-5. Mongoose executes database queries.
-6. MongoDB Atlas stores and retrieves records.
-7. The backend returns JSON responses.
-8. React updates the dashboard and reminder information.
+Request lifecycle:
+1. The user submits a React form or dashboard action.
+2. The Fetch API sends the request with JSON and a Bearer token when required.
+3. Express applies validation and authentication middleware.
+4. Controllers or route handlers execute owner-scoped Mongoose operations.
+5. MongoDB returns the result; Express sends JSON or a suitable HTTP status.
+6. React refreshes the interface and computes reminder labels.
 
----
+## 8. Database Design
 
-## 🗄️ Database Design
+MongoDB database: `meditrack`. The reviewed V2 source defines five main models.
 
-MongoDB Atlas provides persistent storage through Mongoose data models.
-
-### Primary Data Entities
-
-| Entity | Purpose |
+| Model | Selected fields |
 |---|---|
-| User | Stores account and authentication information |
-| Medicine | Stores fictional scheduled entries |
-| Family Member | Stores individual family profiles |
-| Notification | Stores generated reminder events |
-| Inventory | Stores sample stock information |
-
-### Logical Database Relationships
+| User | _id, name, email, password (bcrypt hash), authVersion |
+| Medicine | _id, user, medicineName, dosage, date, time, notes, status, familyMemberId |
+| FamilyMember | _id, user, name, relationship, archived |
+| Notification | _id, user, medicine, scheduleKey, event, read |
+| Inventory | _id, user, familyMemberId, name, remaining, threshold |
 
 ```mermaid
 erDiagram
     USER ||--o{ MEDICINE : owns
-    USER ||--o{ FAMILY_MEMBER : manages
-    USER ||--o{ NOTIFICATION : receives
-    USER ||--o{ INVENTORY : manages
-    FAMILY_MEMBER o|--o{ MEDICINE : associated_with
-    FAMILY_MEMBER o|--o{ INVENTORY : associated_with
+    USER ||--o{ FAMILY_MEMBER : owns
+    USER ||--o{ NOTIFICATION : owns
+    USER ||--o{ INVENTORY : owns
+    FAMILY_MEMBER o|--o{ MEDICINE : groups
+    FAMILY_MEMBER o|--o{ INVENTORY : groups
+    MEDICINE ||--o{ NOTIFICATION : generates
 ```
 
-### Database Design Considerations
+### Data integrity
 
-- Each user has a unique account identifier.
-- Email addresses are unique.
-- Passwords are stored as hashes.
-- Medicine records are associated with their authenticated owner.
-- Family profiles provide separate organizational categories.
-- Inventory and notification records are associated with user accounts.
-- Mongoose schemas support structured validation.
-- Database timestamps support record management.
+- Unique normalized email; passwords stored as bcrypt hashes.
+- Each model uses timestamps; each owned document references its account owner.
+- Medicine indexes: (user, date, time) and (user, familyMemberId, date).
+- A unique notification index on (user, medicine, scheduleKey, event) prevents duplicate events.
+- Medicine dates use UTC midnight; reminder times are interpreted in IST in V2.
+- Null familyMemberId denotes the personal profile. Archived profiles preserve history.
+- Inventory counts and thresholds are nonnegative whole numbers; low stock is derived rather than a dosage calculation.
 
----
+## 9. Reminder Algorithm
 
-## 🧠 Reminder Classification Algorithm
+Stored medicine status is Pending or Taken. V2 calculates the display status using Indian Standard Time (IST).
 
-MediTrack uses a rule-based classification algorithm to determine the display status of scheduled entries.
+```text
+if status == "Taken":
+    return "Taken"
+scheduled = combine(date, time, IST)
+elapsed_minutes = (now - scheduled) / 60000
+if elapsed_minutes < 0:
+    return "Upcoming"
+if elapsed_minutes < 15:
+    return "Due Now"
+return "Missed"
+```
 
-### Classification Categories
-
-| Status | Description |
+| Display status | Condition |
 |---|---|
-| Upcoming | Scheduled time has not arrived |
-| Due Now | Scheduled time is within the reminder window |
-| Missed | Reminder window has elapsed without recorded completion |
-| Taken | User has marked the entry as completed |
+| Upcoming | Current time is before the fictional schedule |
+| Due Now | From scheduled time until less than 15 minutes later |
+| Missed | 15 minutes or more later, not marked Taken |
+| Taken | User has recorded the entry as Taken |
 
-### Algorithm
+Completion percentage = (Taken entries / Total selected entries) × 100. When no entries exist, the percentage is 0%.
 
-```text
-IF stored status is Taken:
-    RETURN Taken
+Classification takes O(1) time per entry and O(n) for n entries. Sorting an unsorted list takes O(n log n). The 15-minute window is an educational display rule, not clinical guidance.
 
-Calculate the scheduled date and time
-Calculate the difference between current time and scheduled time
+V2 logic:
+- Daily/weekly recurrence creates independent Pending entries.
+- Month filtering uses inclusive first-day and exclusive next-month boundaries.
+- In-app notification refresh deduplicates events and excludes archived profiles.
+- Low stock is flagged when remaining units are at or below the threshold. Stock does not automatically decrease when a medicine is marked Taken.
 
-IF difference < 0:
-    RETURN Upcoming
-
-ELSE IF difference < 15 minutes:
-    RETURN Due Now
-
-ELSE:
-    RETURN Missed
-```
-
-### Algorithm Complexity
-
-- Single reminder classification: O(1).
-- Classification of n entries: O(n).
-- Sorting an unsorted schedule list: O(n log n).
-
-The 15-minute reminder window is an application-defined demonstration rule, not a medical recommendation.
-
-### Completion Percentage
-
-```text
-Completion Percentage =
-(Number of Taken Entries / Total Selected Entries) × 100
-```
-
-The calculation represents recorded completion status for the selected period and family profile.
-
----
-
-## 🔌 REST API Documentation
-
-MediTrack implements RESTful APIs using Node.js and Express.js.
-
-### Base URL
-
-```text
-https://meditrack-mern-capstone.onrender.com/api
-```
-
-### Authentication and Health Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/health` | Check backend availability |
-| POST | `/auth/register` | Create a user account |
-| POST | `/auth/login` | Authenticate a user |
-
-### Medicine Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/medicines` | Retrieve user-owned entries |
-| POST | `/medicines` | Create a scheduled entry |
-| GET | `/medicines/:id` | Retrieve a specific entry |
-| PUT | `/medicines/:id` | Update an existing entry |
-| PATCH | `/medicines/:id/taken` | Record completion |
-| DELETE | `/medicines/:id` | Delete an entry |
-
-### MediTrack V2 API Modules
-
-- Family profile management.
-- Member-wise and monthly filtering.
-- Recurring schedule management.
-- Notification generation and retrieval.
-- Inventory management.
-- Account recovery validation.
-
-Refer to Swagger and the exported Postman V2 collection for the complete endpoint paths, parameters and request schemas.
-
-### Authorization Header
-
-```http
-Authorization: Bearer YOUR_JWT_TOKEN
-Content-Type: application/json
-```
-
-### HTTP Status Codes
-
-| Code | Description |
-|---|---|
-| 200 | Request successful |
-| 201 | Resource created |
-| 204 | Resource deleted successfully |
-| 400 | Invalid request |
-| 401 | Authentication failure |
-| 404 | Resource or endpoint not found |
-| 409 | Resource conflict or duplicate email |
-| 500 | Internal server error |
-
-### API Documentation
-
-- [Swagger UI](https://meditrack-mern-capstone.onrender.com/api-docs/)
-- [OpenAPI Specification](https://meditrack-mern-capstone.onrender.com/api/openapi.json)
-
----
-
-## 📁 Project Structure
+## 10. Project Structure
 
 ```text
 MediTrack-Capstone/
-│
 ├── client/
 │   ├── src/
 │   │   ├── components/
@@ -434,8 +199,8 @@ MediTrack-Capstone/
 │   │   ├── utils/
 │   │   ├── App.jsx
 │   │   └── styles.css
+│   ├── vite.config.js
 │   └── package.json
-│
 ├── server/
 │   ├── src/
 │   │   ├── config/
@@ -443,12 +208,14 @@ MediTrack-Capstone/
 │   │   ├── middleware/
 │   │   ├── models/
 │   │   ├── routes/
-│   │   ├── jobs/
 │   │   ├── utils/
 │   │   ├── app.js
-│   │   └── server.js
+│   │   ├── server.js
+│   │   └── openapi.js
+│   ├── scripts/
+│   ├── tests/
+│   ├── .env.example
 │   └── package.json
-│
 ├── docs/
 ├── postman/
 ├── screenshots/
@@ -457,324 +224,226 @@ MediTrack-Capstone/
 └── README.md
 ```
 
-The diagram represents the main application directories. Refer to the repository for the complete file structure.
+## 11. Local Installation and Environment Setup
 
----
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-- Node.js 22 or compatible supported LTS version.
-- npm.
-- Git.
-- MongoDB Atlas or local MongoDB.
-- Postman for API testing.
-
-### Step 1: Clone the Repository
+Prerequisites: Node.js 22+, npm, Git, MongoDB Atlas or local MongoDB, and optionally Postman.
 
 ```bash
 git clone https://github.com/abhinayakuchi-source/MediTrack-Intelligent-Medicine-Reminder-Tracking-System-capstone.git
-```
-
-```bash
 cd MediTrack-Intelligent-Medicine-Reminder-Tracking-System-capstone
-```
-
-### Step 2: Install Dependencies
-
-```bash
 npm run install:all
 ```
 
-### Step 3: Configure Environment Variables
+Create `server/.env` using the environment example. Never commit real credentials.
 
-Create `server/.env` using the provided environment example.
-
-```env
+```dotenv
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/meditrack
-JWT_SECRET=YOUR_PRIVATE_RANDOM_SECRET
-NODE_ENV=development
+JWT_SECRET=REPLACE_WITH_A_PRIVATE_RANDOM_SECRET_AT_LEAST_32_CHARACTERS
 CLIENT_URL=http://localhost:5173
-APP_BASE_URL=http://localhost:5173
+NODE_ENV=development
 ```
 
-For MongoDB Atlas, replace the local URI with a valid private Atlas connection string.
+Use a private MongoDB Atlas connection URI instead when connecting to the cloud. For optional account recovery, configure BREVO_API_KEY, BREVO_FROM_EMAIL and APP_BASE_URL privately; do not add them to the repository. Email delivery is not needed for the educational core application.
 
-Generate a private JWT secret:
-
-```bash
-node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-```
-
-Configure any optional services according to the repository's environment example.
-
-Never commit actual environment credentials to GitHub.
-
-### Step 4: Start Backend
+Start the backend in terminal 1:
 
 ```bash
 npm run dev --prefix server
 ```
 
-### Step 5: Start Frontend
-
-Open another terminal in the project root.
+Start the frontend in terminal 2:
 
 ```bash
 npm run dev --prefix client
 ```
 
-### Step 6: Access Application
+- Frontend: http://localhost:5173
+- API health: http://localhost:5000/api/health
+- Swagger: http://localhost:5000/api-docs/
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend | http://localhost:5000 |
-| Health Check | http://localhost:5000/api/health |
+For a production-style local run:
 
----
-
-## ☁️ Deployment
-
-MediTrack is deployed using Render, with MongoDB Atlas as its cloud database.
-
-### Deployment Architecture
-
-```mermaid
-flowchart LR
-    A[GitHub Repository] --> B[Render Build]
-    B --> C[React Production Build]
-    B --> D[Node.js Express Server]
-    C --> D
-    D --> E[(MongoDB Atlas)]
-    F[User Browser] --> D
+```bash
+npm run build
+npm start
 ```
 
-### Deployment Configuration
+Open http://localhost:5000. If Swagger UI is unavailable but the OpenAPI JSON works, check whether swagger-ui-express is declared and installed in the server dependencies.
 
-| Configuration | Value |
-|---|---|
-| Hosting Platform | Render |
-| Service Type | Web Service |
-| Source Control | GitHub |
-| Deployment Branch | main |
-| Database | MongoDB Atlas |
-| Start Command | `npm start` |
-| Health Check Path | `/api/health` |
+## 12. REST API Reference
 
-### Production Environment
+Base URL: `/api`. Protected endpoints require `Authorization: Bearer YOUR_JWT_TOKEN`. JSON requests use `Content-Type: application/json`.
 
-- NODE_ENV
-- MONGO_URI
-- JWT_SECRET
-- CLIENT_URL
-- APP_BASE_URL
+| Method | Endpoint | Purpose | Auth | Success |
+|---|---|---|---|---|
+| GET | /health | API health check | No | 200 |
+| POST | /auth/register | Register sample account | No | 201 |
+| POST | /auth/login | Authenticate account | No | 200 |
+| POST | /auth/forgot-password | Request recovery link if configured | No | 202 |
+| POST | /auth/reset-password | Consume valid reset token | No | 200 |
+| GET | /medicines | List owned entries; date/month/member filters | Yes | 200 |
+| POST | /medicines | Create Pending entry | Yes | 201 |
+| GET | /medicines/:id | Read one owned entry | Yes | 200 |
+| PUT | /medicines/:id | Edit entry while retaining status | Yes | 200 |
+| PATCH | /medicines/:id/taken | Mark entry Taken | Yes | 200 |
+| DELETE | /medicines/:id | Delete owned entry | Yes | 204 |
+| POST | /medicines/series | Create recurring entries | Yes | 201 |
+| GET | /family | List profiles | Yes | 200 |
+| POST | /family | Create authorized sample profile | Yes | 201 |
+| PUT | /family/:id | Edit profile | Yes | 200 |
+| PATCH | /family/:id/archive | Archive or restore | Yes | 200 |
+| GET | /notifications | List in-app events | Yes | 200 |
+| POST | /notifications/refresh | Generate current events | Yes | 200 |
+| PATCH | /notifications/:id/read | Mark event read | Yes | 200 |
+| GET | /inventory | List sample stock | Yes | 200 |
+| POST | /inventory | Create stock item | Yes | 201 |
+| PUT | /inventory/:id | Update stock item | Yes | 200 |
+| DELETE | /inventory/:id | Delete stock item | Yes | 204 |
+| GET | /openapi.json | OpenAPI specification | No | 200 |
 
-Additional service credentials are configured privately when required.
+Example filter: `GET /api/medicines?month=2026-12&member=self`.
 
-### Deployment Verification
+Example fictional schedule creation body:
 
-- Successful application build.
-- Successful MongoDB Atlas connection.
-- Backend service startup.
-- Accessible health endpoint.
-- Hosted REST API execution.
-- Successful MediTrack V2 Postman collection run.
+```json
+{
+  "medicineName": "Sample A",
+  "dosage": "1 demo unit",
+  "date": "2026-12-19",
+  "time": "10:00",
+  "notes": "Fictional demonstration entry"
+}
+```
 
-### Live Application
+Response codes: 200 (OK), 201 (Created), 204 (No Content), 400 (Bad Request), 401 (Unauthorized), 404 (Not Found or not owned), 409 (Conflict), 429 (Too Many Requests), 503 (Recovery service unavailable).
 
-[https://meditrack-mern-capstone.onrender.com/login](https://meditrack-mern-capstone.onrender.com/login)
+## 13. Authentication, Authorization and Security
 
-The hosting service may take additional time to respond after inactivity.
+- Registration validates inputs and hashes passwords using bcrypt.
+- Login verifies credentials and signs a JWT with an account ID as subject; reviewed source uses HS256 and a two-hour expiry.
+- React stores the session in sessionStorage and clears it on logout or token-related 401 errors.
+- Express verifies protected requests and scopes all owned queries to the authenticated account.
+- Input validation prevents unexpected fields, invalid dates, malformed IDs and invalid state changes.
+- Password reset uses hashed, expiring, single-use tokens and invalidates earlier JWTs through authVersion. Actual hosted email delivery was not verified.
+- Secrets are configured using environment variables, never committed to Git.
+- A formal production security, privacy and clinical review is outside the capstone scope.
 
----
+## 14. Testing and Results
 
-## 🧪 Testing and Validation
+### Test strategy
 
-MediTrack uses functional testing, API testing, negative test cases and automated application checks.
+Understand requirements, prepare valid/invalid and cross-account test scenarios, execute collections, compare expected and actual responses, record defects, fix and rerun.
 
-### Functional Test Coverage
-
-| Test Scenario | Expected Result |
-|---|---|
-| Valid registration | Account created |
-| Duplicate registration | Request rejected |
-| Valid login | JWT generated |
-| Invalid login | Authentication rejected |
-| Missing token | Access denied |
-| Create medicine | Entry created |
-| Update medicine | Entry updated |
-| Mark as taken | Completion recorded |
-| Delete medicine | Entry deleted |
-| Cross-user access | Unauthorized record access prevented |
-| Family management | Profiles created and retrieved |
-| Monthly filtering | Selected records returned |
-| Recurring schedule | Repeated entries created |
-| Notifications | Reminder events retrieved |
-| Inventory management | Sample stock records managed |
-
-### Postman API Testing
-
-Two Postman collections are maintained in the `postman/` directory.
-
-| Collection | Test Coverage |
-|---|---|
-| MediTrack V1 – She Builds Capstone | 27 requests and 40 assertions |
-| MediTrack V2 – Sample API Checks | 19 assertions covering updated functionality |
-
-### Final V2 Testing Results
-
-**Execution Date:** 19 December 2026  
-**Environment:** Deployed Render API
-
-| Metric | Result |
-|---|---:|
-| Total assertions | 19 |
-| Passed | 19 |
-| Failed | 0 |
-| Skipped | 0 |
-| Execution errors | 0 |
-| Pass rate | 100% |
-| Execution time | 20.149 seconds |
-| Average response time | 1,132 ms |
-
-The V1 collection was also reported to be working after correcting its request URLs and dynamic registration test data.
-
-### Defect Identification and Resolution
-
-| Issue | Resolution |
-|---|---|
-| Dashboard status and update problems | Improved schedule refresh and reminder classification |
-| API connection errors | Corrected backend configuration and request URLs |
-| Production startup failure | Corrected MongoDB Atlas connection configuration |
-| Missing V2 API endpoints | Merged updated application code and redeployed |
-| Duplicate test-account conflict | Corrected dynamic Postman registration test data |
-
-### Run Automated Tests
+Run the repository's automated tests:
 
 ```bash
 npm test
 ```
 
-### Verify Production Build
+Use Postman to import the core and V2 collection JSON files from the postman directory. Set the baseUrl collection variable to `https://meditrack-mern-capstone.onrender.com/api` (or `http://localhost:5000/api` locally), use unique fictional test emails, and run requests in dependency order. Do not export JWTs or real credentials.
 
-```bash
-npm run build
-```
+| Test scenario | Expected result |
+|---|---|
+| API health | 200 |
+| New registration | 201 |
+| Duplicate email | 409 |
+| Invalid registration or medicine data | 400 |
+| Wrong password or missing JWT | 401 |
+| Add medicine | 201 |
+| View or edit owned medicine | 200 |
+| Mark Taken, including repeat request | 200 |
+| Account B accesses account A data | 404 |
+| Delete owned medicine; read deleted ID | 204, then 404 |
+| Create family profile / recurring series | 201 |
+| Refresh and list notifications | 200 |
+| Add/list/delete stock | 201, 200, 204 |
+| Invalid reset token | 400 |
 
-For repeatable API testing, use isolated fictional accounts and sample records. Expected negative HTTP responses are considered successful tests when they match the defined assertions.
+### Completed hosted Postman results (19 December 2026)
 
----
+| Collection | Requests | Assertions passed | Failed |
+|---|---:|---:|---:|
+| MediTrack core | 27 | 40/40 | 0 |
+| MediTrack V2 | 16 | 19/19 | 0 |
+| Total | 43 | 59/59 | 0 |
 
-## 🔐 Security Considerations
+The observed pass rate was 100% for these two completed collection runs. A negative HTTP response can be a passing assertion when it matches the expected error. The test results do not establish all possible application behavior or actual email delivery.
 
-MediTrack incorporates application-level security practices including:
+### Defect identification and retesting
 
-- Password hashing using bcrypt.
-- JWT-based authentication.
-- Protected API routes.
-- User-specific database authorization.
-- Server-side input validation.
-- Environment-based secret management.
-- Duplicate email validation.
-- Separation of application data and sensitive configuration.
-- Controlled error handling.
+| Observed issue | Resolution / corrective action |
+|---|---|
+| Render startup failed with status 1 and MongoDB error | Review Atlas DB user permissions, connection URI, network access and Render variables; successful deployment subsequently recorded |
+| Requests mixed localhost and deployed URL | Standardize collection baseUrl to the hosted API |
+| Registration A returned 409 and Duplicate A unexpectedly returned 201 | Use fresh synthetic email per run and reuse the same email for the duplicate check |
+| Earlier run passed 37/40 assertions | Rerun the corrected collection; final core result 40/40 |
 
-Actual credentials, API keys, JWT tokens and database connection strings must never be published in GitHub or screenshots.
+## 15. Cloud Deployment
 
-These practices do not constitute a formal production security certification.
+Render hosts the production frontend and backend from GitHub. MongoDB Atlas provides persistent cloud storage.
 
----
+1. Push the updated project to GitHub.
+2. Configure an Atlas cluster, a least-privilege database user, and allow the required hosting network access.
+3. Create a Render Node web service linked to the repository.
+4. Configure the service using the repository root and the following settings.
 
-## 📸 Application Screenshots
+| Render setting | Value |
+|---|---|
+| Build command | npm run install:all && npm run build |
+| Start command | npm start |
+| Health check | /api/health |
+| NODE_ENV | production |
+| MONGO_URI | Private Atlas connection URI |
+| JWT_SECRET | Private random secret |
+| CLIENT_URL | https://meditrack-mern-capstone.onrender.com |
 
-Actual application screenshots are maintained in the `screenshots/` directory.
+5. Deploy and confirm successful startup, health response, browser login and API tests.
+6. Check logs and redeploy when required.
 
-The screenshots demonstrate:
+Atlas screenshots show the MediTrackCluster in AWS Mumbai (ap-south-1), a three-node replica set, MongoDB 8.0.40, and database-scoped readWrite roles. These reflect the captured configuration, not a guarantee of future configuration. Render free instances may sleep when inactive and experience a cold-start delay.
 
-- Login and authentication interface.
-- Family medicine dashboard.
-- Add and edit medicine forms.
-- Family profile management.
-- Monthly and member-wise filtering.
-- Notification interface.
-- Refill and stock management.
-- Swagger API documentation.
-- Postman API testing results.
+## 16. Application Screenshots and Demonstration
 
----
+Recommended screenshot order in the repository:
+1. Login and registration
+2. Original dashboard
+3. Add medicine and edit medicine
+4. Updated family medicine dashboard
+5. My family profiles
+6. Refill and stock
+7. Swagger UI (core and V2 endpoints)
+8. Postman core (40/40) and V2 (19/19)
+9. MongoDB Atlas cluster and database users
+10. Successful Render deployment
 
-## 🤖 AI Usage
+Store redacted screenshots in the screenshots directory and use relative Markdown image paths matching the actual committed filenames. Do not publish JWTs, credentials, network IP addresses or real health information. See the complete project documentation and 18-slide presentation for the captured evidence.
 
-AI-assisted development was used to support:
+Demo workflow: register a fictional account → sign in → add a sample medicine → edit it → mark it Taken → filter schedules → add an authorized family profile → create recurring entries → review in-app events and stock → demonstrate Swagger, Postman and deployment.
 
-- Problem identification and solution planning.
-- Application architecture.
-- MERN stack development.
-- Reminder classification logic.
-- UI improvements.
-- API documentation and testing.
-- Debugging and deployment troubleshooting.
-- Technical documentation.
+## 17. Development and Code Management
 
-Implementation, configuration and application verification were carried out through the project development and testing process.
+- React components, pages and utilities separate presentation from business logic.
+- Express routes, controllers, middleware and Mongoose models separate API responsibilities.
+- Git tracks project updates; GitHub pull request #1 merged the V2 changes into the main branch before the reported deployment.
+- README, Postman collections, API specifications and technical reports document the implementation.
+- AI-assisted development was used for learning, code drafting, documentation and debugging; source review and testing remain necessary for verification.
 
-Additional AI usage information is maintained in the `docs/` directory.
+## 18. Conclusion and Future Enhancements
 
----
+MediTrack demonstrates the complete software development lifecycle: problem identification, requirements, design, implementation, testing, defect correction, deployment and presentation. The original medicine-management system has been extended into a family-oriented educational tracking workspace with a documented REST API and successful hosted test evidence.
 
-## 🚀 Future Enhancements
+Future enhancements:
+- Improve accessibility and mobile usability.
+- Expand end-to-end tests, load tests and security review.
+- Evaluate consent-based notification delivery and monitoring.
+- Improve backup, recovery and environment management.
+- Consider richer completion analytics using fictional data only.
 
-- Progressive Web Application support.
-- Browser push notifications.
-- Enhanced accessibility.
-- Customizable reporting.
-- Calendar visualization.
-- Additional language support.
-- Improved automated testing.
+## 19. Author and Acknowledgements
 
-These are proposed future enhancements and not claims of currently implemented functionality.
-
----
-
-## ⚠️ Limitations and Disclaimer
-
-MediTrack is an academic software development project created for educational and demonstration purposes.
-
-- Use fictional sample information only.
-- The application is not a medical device.
-- It does not provide prescriptions or treatment recommendations.
-- Recorded completion does not verify actual medicine consumption.
-- Reminder delivery depends on application and hosting availability.
-- Stock quantities are manually managed and are not medical dosage calculations.
-- The application must not be relied upon for real medical decisions or emergency reminders.
-
----
-
-## ✅ Conclusion
-
-MediTrack demonstrates the successful implementation of a family-oriented reminder and tracking application using the MERN stack.
-
-The project integrates frontend development, backend APIs, database management, user authentication, rule-based reminder classification, family schedule management, inventory tracking and cloud deployment.
-
-Through structured development, API validation and deployment troubleshooting, MediTrack provides a practical demonstration of full-stack software engineering and the complete application development lifecycle.
-
----
-
-## 👩‍💻 Author
-
-**Abhinaya Kuchi**
-
+**Abhinaya Kuchi**  
 B.Tech – Artificial Intelligence and Data Science  
-She Builds – Team Everest  
-Individual MERN Stack Capstone Project
+She Builds – Team Everest | MERN Stack Capstone
 
-[GitHub Profile](https://github.com/abhinayakuchi-source)
-
----
-
-**MediTrack – Intelligent Medicine Reminder & Tracking System**
-
-*Organize schedules. Track progress. Manage family reminders.*
+Acknowledgements: She Builds – Team Everest, project mentors, and the open-source tools used in this academic project.
