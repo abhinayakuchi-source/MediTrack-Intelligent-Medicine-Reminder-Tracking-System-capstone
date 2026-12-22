@@ -1,5 +1,5 @@
 
-# MediTrack V2 – Intelligent Medicine Reminder & Tracking System
+# MediTrack – Intelligent Medicine Reminder & Tracking System
 
 **MERN Stack Final Capstone | She Builds – Team Everest**
 
