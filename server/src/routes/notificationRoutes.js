@@ -18,6 +18,7 @@ router.get('/',async(req,res)=>{
     const sameSchedule=med && med.date.toISOString().slice(0,10)+'T'+med.time===n.scheduleKey;
     return {_id:String(n._id),event:n.event,read:n.read,emailStatus:n.emailStatus,
       medicineName:sameSchedule?med.medicineName:'Previous schedule',
+      ...(sameSchedule ? {familyMemberId:med.familyMemberId?String(med.familyMemberId):null} : {}),
       familyName:sameSchedule?(med.familyMemberId?people.get(String(med.familyMemberId))||'Family member':'Myself'):'',
       date:n.scheduleKey.slice(0,10),time:n.scheduleKey.slice(11),createdAt:n.createdAt};
   }));

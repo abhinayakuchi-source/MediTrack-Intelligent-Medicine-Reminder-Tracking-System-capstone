@@ -8,6 +8,7 @@ import RecoveryPage from './pages/RecoveryPage.jsx';
 import FamilyPage from './pages/FamilyPage.jsx';
 import NotificationPage from './pages/NotificationPage.jsx';
 import InventoryPage from './pages/InventoryPage.jsx';
+import ProgressPage from './pages/ProgressPage.jsx';
 import './pages/v2.css';
 
 const STORAGE='meditrack-session';
@@ -41,6 +42,7 @@ export default function App() {
     <Route path="/reset-password" element={<RecoveryPage key="reset" reset/>}/>
     <Route path="/family" element={protectedPage(<FamilyPage token={session?.token}/>)}/>
     <Route path="/notifications" element={protectedPage(<NotificationPage token={session?.token}/>)}/>
+    <Route path="/completion" element={protectedPage(<ProgressPage token={session?.token}/>)}/>
     <Route path="/inventory" element={protectedPage(<InventoryPage token={session?.token}/>)}/>
     <Route path="/dashboard" element={protectedPage(<Dashboard token={session?.token} user={session?.user}/>)}/>
     <Route path="/medicines/new" element={protectedPage(<MedicineForm key="new" token={session?.token}/>)}/>

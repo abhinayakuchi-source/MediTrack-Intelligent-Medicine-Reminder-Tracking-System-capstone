@@ -16,7 +16,9 @@ function found(doc) {
 function publicMedicine(doc) {
   return {
     _id: doc._id.toString(), medicineName: doc.medicineName, dosage: doc.dosage,
-    date: doc.date.toISOString().slice(0, 10), time: doc.time, notes: doc.notes, status: doc.status, familyMemberId:doc.familyMemberId?String(doc.familyMemberId):null,emailReminder:Boolean(doc.emailReminder)
+    date: doc.date.toISOString().slice(0, 10), time: doc.time, notes: doc.notes, status: doc.status, familyMemberId:doc.familyMemberId?String(doc.familyMemberId):null,emailReminder:Boolean(doc.emailReminder),
+    ...(doc.seriesId ? {seriesId:String(doc.seriesId),seriesStart:doc.seriesStart,seriesEnd:doc.seriesEnd,
+      seriesTotal:doc.seriesTotal,seriesFrequency:doc.seriesFrequency} : {})
   };
 }
 export async function list(req, res) {
@@ -50,7 +52,9 @@ export async function create(req, res) {
 export async function createSeries(req,res) {
   const data=await input(req);
   const dates=repeatDates(req.body.date,req.body.endDate,req.body.frequency);
-  const docs=await Medicine.insertMany(dates.map(date=>({...data,date,user:req.userId,status:'Pending'})));
+  const seriesId=new mongoose.Types.ObjectId();
+  const series={seriesId,seriesStart:req.body.date,seriesEnd:req.body.endDate,seriesTotal:dates.length,seriesFrequency:req.body.frequency};
+  const docs=await Medicine.insertMany(dates.map(date=>({...data,date,...series,user:req.userId,status:'Pending'})));
   res.status(201).json({created:docs.length,first:publicMedicine(docs[0])});
 }
 export async function get(req, res) {
@@ -58,7 +62,15 @@ export async function get(req, res) {
 }
 export async function update(req, res) {
   const existing=found(await Medicine.findOne(owned(req)));
-  const doc = await Medicine.findOneAndUpdate(owned(req), { $set: await input(req,existing) }, { new: true, runValidators: true });
+  const changes=await input(req,existing);
+  // A record reassigned to another person or renamed to a different sample medicine
+  // is no longer part of the original series. Retained series entries keep the
+  // original planned count; the report exposes missing entries rather than claiming completion.
+  if(existing.seriesId && (
+    changes.medicineName!==existing.medicineName || changes.dosage!==existing.dosage ||
+    (changes.familyMemberId!==undefined && String(changes.familyMemberId||'')!==String(existing.familyMemberId||''))
+  )) Object.assign(changes,{seriesId:null,seriesStart:null,seriesEnd:null,seriesTotal:null,seriesFrequency:null});
+  const doc = await Medicine.findOneAndUpdate(owned(req), { $set: changes }, { new: true, runValidators: true });
   res.json(publicMedicine(found(doc)));
 }
 export async function markTaken(req, res) {
