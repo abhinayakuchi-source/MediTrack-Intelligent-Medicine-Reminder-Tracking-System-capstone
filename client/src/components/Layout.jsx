@@ -17,6 +17,7 @@ export default function Layout({user,token,onLogout,children}) {
         <NavLink to="/dashboard" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">▦</span> Dashboard</NavLink>
         <NavLink to="/medicines/new" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">＋</span> Add medicine</NavLink>
         <NavLink to="/family" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">◎</span> My family</NavLink>
+        <NavLink to="/completion" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">✓</span> Completion history</NavLink>
         <NavLink to="/notifications" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">◷</span> Notifications {unread>0&&<span className="v2-unread-count">{unread}</span>}</NavLink>
         <NavLink to="/inventory" className={({isActive})=>isActive?'nav active':'nav'}><span aria-hidden="true">▤</span> Refill &amp; stock</NavLink>
       </nav>

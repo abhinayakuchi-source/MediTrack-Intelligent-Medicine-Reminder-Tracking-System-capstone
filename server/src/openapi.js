@@ -24,7 +24,7 @@ const spec = {
   openapi: '3.0.3',
   info: {
     title: 'MediTrack REST API',
-    version: '2.0.0',
+    version: '3.0.0',
     description: 'She Builds MERN capstone. Educational demo only: use fictional data, not actual health information. Sign in to obtain a JWT; each medicine belongs only to its authenticated owner.'
   },
   servers: [{ url: '/api', description: 'Current local or deployed API' }],
@@ -76,7 +76,11 @@ const parm={name:'id',in:'path',required:true,schema:{type:'string'}};
 const profile=obj({name:str(),relationship:{type:'string',enum:['Father','Mother','Child','Other']},permissionConfirmed:boolean},['name','relationship']);
 const stock=obj({name:str(),familyMemberId:{type:'string',nullable:true},remaining:{type:'integer',minimum:0},threshold:{type:'integer',minimum:0}},['name','remaining','threshold']);
 Object.assign(spec.components.schemas.MedicineInput.properties,{familyMemberId:{type:'string',nullable:true,description:'null or omitted = Myself for new entries'},emailReminder:boolean});
-Object.assign(spec.components.schemas.Medicine.properties,{familyMemberId:{type:'string',nullable:true},emailReminder:boolean});
+Object.assign(spec.components.schemas.Medicine.properties,{familyMemberId:{type:'string',nullable:true},emailReminder:boolean,
+ seriesId:{type:'string',readOnly:true,description:'Present for V3 recurring schedule entries only'},
+ seriesStart:{type:'string',format:'date',readOnly:true},seriesEnd:{type:'string',format:'date',readOnly:true},
+ seriesTotal:{type:'integer',minimum:1,maximum:90,readOnly:true},seriesFrequency:{type:'string',enum:['daily','weekly'],readOnly:true}
+});
 spec.paths['/medicines'].get.parameters.push({name:'month',in:'query',schema:{type:'string',example:'2026-12'}},{name:'member',in:'query',schema:{type:'string',example:'self'}});
 Object.assign(spec.paths,{
  '/auth/forgot-password':{post:post('Authentication','Request a private reset link',obj({email:{type:'string',format:'email'}},['email']),false,202)},
@@ -84,7 +88,7 @@ Object.assign(spec.paths,{
  '/family':{get:get('Family','List own family profiles'),post:post('Family','Create a profile with authorization confirmation',profile,true,201)},
  '/family/{id}':{parameters:[parm],put:post('Family','Edit a profile',profile)},
  '/family/{id}/archive':{parameters:[parm],patch:post('Family','Archive or restore a profile',obj({archived:boolean},['archived']))},
- '/medicines/series':{post:post('Medicines','Create recurring entries (up to 90 days)',obj({...spec.components.schemas.MedicineInput.properties,endDate:{type:'string',format:'date'},frequency:{type:'string',enum:['daily','weekly']}},['medicineName','dosage','date','time','endDate','frequency']),true,201)},
+ '/medicines/series':{post:post('Medicines','Create recurring entries with a shared series identity (up to 90 days)',obj({...spec.components.schemas.MedicineInput.properties,endDate:{type:'string',format:'date'},frequency:{type:'string',enum:['daily','weekly']}},['medicineName','dosage','date','time','endDate','frequency']),true,201)},
  '/notifications':{get:get('Notifications','List own reminder event history')},
  '/notifications/refresh':{post:post('Notifications','Generate current in-app reminder events')},
  '/notifications/{id}/read':{parameters:[parm],patch:post('Notifications','Mark own event read')},

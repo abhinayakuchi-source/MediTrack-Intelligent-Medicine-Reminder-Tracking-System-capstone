@@ -8,6 +8,7 @@ import {
 } from '../utils/reminders.js';
 import './dashboard.css';
 import {matchMember,memberName,exportSchedules} from '../utils/family.js';
+import FamilyProgress from '../components/FamilyProgress.jsx';
 
 const STATUS_DETAILS = [
   ['Upcoming', 'Scheduled for later', 'upcoming'],
@@ -112,14 +113,12 @@ export default function Dashboard({ token, user }) {
     (filter === 'All' || m.label === filter) &&
     [m.medicineName, m.dosage, m.notes,memberName(m.familyMemberId,members)].some(s => String(s ?? '').toLowerCase().includes(search.trim().toLowerCase()))
   );
-  const completion = labeled.length ? Math.round((counts.Taken || 0) * 100 / labeled.length) : 0;
+  const completion = labeled.length ? Math.floor((counts.Taken || 0) * 100 / labeled.length) : 0;
   const ready = !loading && (!error || items.length > 0);
   const dateRange=mode==='today'?'Today':mode==='all'?'All dates':mode==='date'?displayDate(day):new Date((mode==='month'?today.slice(0,7):month)+'-01T12:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long'});
   const memberRange=member==='all'?'All family':member==='parents'?'My parents':member==='kids'?'My kids':member==='self'?'Myself':memberName(member,members);
   const range=dateRange+' · '+memberRange;
-  const breakdown=[{_id:null,name:'Myself'},...members].map(m=>{
-    const group=labeled.filter(x=>(x.familyMemberId||null)===m._id);return {...m,total:group.length,done:group.filter(x=>x.status==='Taken').length};
-  }).filter(m=>m.total>0);
+
 
   async function action(id, kind) {
     setBusy(id);
@@ -202,6 +201,9 @@ export default function Dashboard({ token, user }) {
       {error && <div className="error-box" role="alert">{error}
         <button className="link-button" onClick={() => setRefresh(v => v + 1)}>Retry</button></div>}
 
+      {ready && !familyError && <FamilyProgress items={items} members={members} now={now} range={dateRange}/>}
+      <div className="v3-completion-link"><div><strong>Track a medicine across its full schedule</strong><p className="muted">Review custom date ranges, individual medicines and recurring schedule completion.</p></div><Link to="/completion" className="secondary">Completion history</Link></div>
+
       <section className="panel schedule-panel">
         <div className="panel-header">
           <div>
@@ -251,9 +253,6 @@ export default function Dashboard({ token, user }) {
         <div className="panel-footer">Due Now = scheduled time reached, within {DUE_WINDOW_MINUTES} minutes. Labels refresh automatically while this dashboard is open.</div>
       </section>
 
-      <section className="panel v2-analytics"><h2>Family completion analytics</h2><p className="muted">Selected period and family scope · recorded Taken status only</p>
-      {!ready?<p>Schedule data unavailable.</p>:breakdown.length===0?<p className="muted">No entries in the selected scope.</p>:<div className="v2-bars">{breakdown.map(m=>{const pct=Math.round(m.done*100/m.total);return <div key={m._id||'self'}><div className="v2-bar-label"><strong>{m.name}</strong><span>{m.done}/{m.total} · {pct}%</span></div><div role="progressbar" aria-label={m.name+' completion'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} className="v2-bar"><span style={{width:pct+'%'}}/></div></div>;})}</div>}
-      </section>
       {confirm && <div className="modal-backdrop" onClick={() => !busy && setConfirm(null)}>
         <section role="dialog" aria-modal="true" aria-labelledby="delete-title" className="modal" onClick={e => e.stopPropagation()}>
           <h2 id="delete-title">Delete {confirm.medicineName}?</h2>
