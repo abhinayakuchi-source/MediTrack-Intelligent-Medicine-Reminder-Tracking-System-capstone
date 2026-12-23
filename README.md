@@ -1,4 +1,4 @@
-# MediTrack V3 – Intelligent Medicine Reminder & Tracking System
+# MediTrack  – Intelligent Medicine Reminder & Tracking System
 
 ![Version](https://img.shields.io/badge/Version-3.0-teal)
 ![React](https://img.shields.io/badge/Frontend-React-61DAFB)
